@@ -1,6 +1,6 @@
 [package]
 name = "nestrs-class-transformer"
-version = "0.1.2"
+version = "0.1.3"
 edition.workspace = true
 description = "Rust port of @nestjs/class-transformer."
 license.workspace = true

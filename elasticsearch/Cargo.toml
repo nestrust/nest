@@ -1,6 +1,6 @@
 [package]
 name = "nestrs-elasticsearch"
-version = "0.1.1"
+version = "0.1.2"
 edition.workspace = true
 description = "Rust port of @nestjs/elasticsearch backed by the official elasticsearch Rust client."
 license.workspace = true

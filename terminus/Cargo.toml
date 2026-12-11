@@ -1,6 +1,6 @@
 [package]
 name = "nestrs-terminus"
-version = "0.1.1"
+version = "0.1.2"
 edition.workspace = true
 description = "Rust port of @nestjs/terminus health checks."
 license.workspace = true

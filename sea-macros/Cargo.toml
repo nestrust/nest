@@ -1,6 +1,6 @@
 [package]
 name = "nestrs-sea-macros"
-version.workspace = true
+version = "0.1.1"
 edition.workspace = true
 description = "Proc macros for nestrs-sea entity decorators."
 license.workspace = true

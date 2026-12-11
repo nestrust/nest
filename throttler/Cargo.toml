@@ -1,6 +1,6 @@
 [package]
 name = "nestrs-throttler"
-version = "0.1.1"
+version = "0.1.2"
 edition.workspace = true
 description = "Rust port of @nestjs/throttler with Nest-style module, guard, metadata, and storage APIs."
 license.workspace = true

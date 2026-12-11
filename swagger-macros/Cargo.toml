@@ -1,6 +1,6 @@
 [package]
 name = "nestrs-swagger-macros"
-version = "0.1.1"
+version = "0.1.2"
 edition.workspace = true
 description = "Proc macros for nestrs-swagger DTO decorators."
 license.workspace = true

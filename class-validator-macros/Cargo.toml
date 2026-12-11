@@ -1,6 +1,6 @@
 [package]
 name = "nestrs-class-validator-macros"
-version = "0.1.1"
+version = "0.1.2"
 edition.workspace = true
 description = "Proc macros for nestrs-class-validator DTO validation."
 license.workspace = true

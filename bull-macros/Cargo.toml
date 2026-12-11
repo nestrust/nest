@@ -1,6 +1,6 @@
 [package]
 name = "nestrs-bull-macros"
-version.workspace = true
+version = "0.1.1"
 edition.workspace = true
 description = "Proc macros for nestrs-bull decorators."
 license.workspace = true

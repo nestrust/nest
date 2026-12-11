@@ -1,6 +1,6 @@
 [package]
 name = "nestrs-mongoose"
-version = "0.1.1"
+version = "0.1.2"
 edition.workspace = true
 description = "Rust port of @nestjs/mongoose backed by the official MongoDB Rust driver."
 license.workspace = true

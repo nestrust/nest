@@ -1,6 +1,6 @@
 [package]
 name = "nestrs-graphql-rs"
-version = "0.1.1"
+version = "0.1.2"
 edition.workspace = true
 description = "Rust port of @nestjs/graphql backed by async-graphql."
 license.workspace = true

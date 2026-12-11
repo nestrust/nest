@@ -1,6 +1,6 @@
 [package]
 name = "nestrs-throttler-macros"
-version.workspace = true
+version = "0.1.1"
 edition.workspace = true
 description = "Proc macros for nestrs-throttler decorators."
 license.workspace = true
