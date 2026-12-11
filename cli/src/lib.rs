@@ -78,6 +78,6 @@ pub use error::{CliError, Result};
 mod tests {
     #[test]
     fn crate_loads() {
-        assert_eq!(env!("CARGO_PKG_NAME"), "cli");
+        assert_eq!(env!("CARGO_CRATE_NAME"), "cli");
     }
 }
