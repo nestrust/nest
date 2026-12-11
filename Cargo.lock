@@ -2444,7 +2444,7 @@ version = "0.2.1"
 dependencies = [
  "bytes",
  "httpdate",
- "nestrs-nest 0.2.1",
+ "nestrs-nest",
  "percent-encoding",
  "rand 0.10.1",
  "reqwest",
@@ -2554,29 +2554,7 @@ dependencies = [
  "getrandom 0.3.4",
  "hmac",
  "infer",
- "nestrs-nest-macros 0.2.1",
- "regex",
- "serde",
- "serde_json",
- "sha2",
- "tokio",
- "uuid",
- "validator",
-]
-
-[[package]]
-name = "nestrs-common"
-version = "0.1.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f0a32a786e905dad0f3283b93b007209d3e82502d2374bb8f3406e8eb0b9fcba"
-dependencies = [
- "base64",
- "chrono",
- "futures-util",
- "getrandom 0.3.4",
- "hmac",
- "infer",
- "nestrs-nest-macros 0.2.0",
+ "nestrs-nest-macros",
  "regex",
  "serde",
  "serde_json",
@@ -2592,7 +2570,7 @@ version = "0.2.1"
 dependencies = [
  "dotenvy",
  "indexmap 2.14.0",
- "nestrs-nest 0.2.1",
+ "nestrs-nest",
  "serde",
  "serde_json",
  "thiserror",
@@ -2613,7 +2591,7 @@ name = "nestrs-cqrs-rs"
 version = "0.2.0"
 dependencies = [
  "nestrs-cqrs-macros",
- "nestrs-nest 0.2.1",
+ "nestrs-nest",
  "nestrs-testing",
  "tokio",
 ]
@@ -2623,10 +2601,10 @@ name = "nestrs-crud"
 version = "0.2.0"
 dependencies = [
  "indexmap 2.14.0",
- "nestrs-common 0.1.0 (registry+https://github.com/rust-lang/crates.io-index)",
+ "nestrs-common",
  "nestrs-crud-macros",
  "nestrs-crud-request",
- "nestrs-nest 0.2.0",
+ "nestrs-nest",
  "once_cell",
  "serde",
  "serde_json",
@@ -2730,7 +2708,7 @@ dependencies = [
  "nestrs-jwt",
  "nestrs-mapped-types",
  "nestrs-mongoose",
- "nestrs-nest 0.2.1",
+ "nestrs-nest",
  "nestrs-passport",
  "nestrs-schedule",
  "nestrs-sea",
@@ -2771,7 +2749,7 @@ name = "nestrs-jwt"
 version = "0.2.1"
 dependencies = [
  "jsonwebtoken",
- "nestrs-nest 0.2.1",
+ "nestrs-nest",
  "serde",
  "serde_json",
  "thiserror",
@@ -2810,34 +2788,6 @@ dependencies = [
 
 [[package]]
 name = "nestrs-nest"
-version = "0.2.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "388d792365af175e01f0153f9548e23b85c54086b151daa55e8106506f269626"
-dependencies = [
- "async-compression",
- "bytes",
- "flate2",
- "form_urlencoded",
- "futures-util",
- "getrandom 0.3.4",
- "http-body-util",
- "httpdate",
- "hyper",
- "hyper-util",
- "mime_guess",
- "multer",
- "nestrs-common 0.1.0 (registry+https://github.com/rust-lang/crates.io-index)",
- "nestrs-nest-macros 0.2.0",
- "serde",
- "serde_json",
- "sha2",
- "tokio",
- "tokio-util",
- "unicode-ident",
-]
-
-[[package]]
-name = "nestrs-nest"
 version = "0.2.1"
 dependencies = [
  "async-compression",
@@ -2852,26 +2802,14 @@ dependencies = [
  "hyper-util",
  "mime_guess",
  "multer",
- "nestrs-common 0.1.0",
- "nestrs-nest-macros 0.2.1",
+ "nestrs-common",
+ "nestrs-nest-macros",
  "serde",
  "serde_json",
  "sha2",
  "tokio",
  "tokio-util",
  "unicode-ident",
-]
-
-[[package]]
-name = "nestrs-nest-macros"
-version = "0.2.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "678f000ce0e615200ba429507bcb3fe54067a28372b71fcdf68908dfb30bf139"
-dependencies = [
- "heck 0.5.0",
- "proc-macro2",
- "quote",
- "syn 2.0.117",
 ]
 
 [[package]]
@@ -2888,7 +2826,7 @@ dependencies = [
 name = "nestrs-passport"
 version = "0.2.1"
 dependencies = [
- "nestrs-nest 0.2.1",
+ "nestrs-nest",
  "serde",
  "serde_json",
  "thiserror",
@@ -2898,7 +2836,7 @@ dependencies = [
 name = "nestrs-platform-hyper"
 version = "0.1.0"
 dependencies = [
- "nestrs-nest 0.2.1",
+ "nestrs-nest",
 ]
 
 [[package]]
@@ -2930,7 +2868,7 @@ version = "0.1.2"
 name = "nestrs-sea"
 version = "0.2.1"
 dependencies = [
- "nestrs-nest 0.2.1",
+ "nestrs-nest",
  "nestrs-sea-macros",
  "nestrs-store-kit",
  "once_cell",
@@ -2981,8 +2919,8 @@ name = "nestrs-swagger"
 version = "0.2.1"
 dependencies = [
  "indexmap 2.14.0",
- "nestrs-common 0.1.0",
- "nestrs-nest 0.2.1",
+ "nestrs-common",
+ "nestrs-nest",
  "nestrs-swagger-macros",
  "once_cell",
  "regex",
@@ -3019,7 +2957,7 @@ dependencies = [
 name = "nestrs-testing"
 version = "0.1.0"
 dependencies = [
- "nestrs-nest 0.2.1",
+ "nestrs-nest",
  "nestrs-platform-hyper",
 ]
 
