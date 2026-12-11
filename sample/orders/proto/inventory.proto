@@ -1,0 +1,31 @@
+syntax = "proto3";
+
+package orders.inventory.v1;
+
+service Inventory {
+  rpc Reserve (ReserveRequest) returns (Reservation);
+  rpc GetStock (StockRequest) returns (Stock);
+}
+
+message ReserveRequest {
+  string order_id = 1;
+  string sku = 2;
+  uint32 quantity = 3;
+}
+
+message Reservation {
+  string order_id = 1;
+  string sku = 2;
+  uint32 quantity = 3;
+  uint32 remaining = 4;
+  bool created = 5;
+}
+
+message StockRequest {
+  string sku = 1;
+}
+
+message Stock {
+  string sku = 1;
+  uint32 available = 2;
+}

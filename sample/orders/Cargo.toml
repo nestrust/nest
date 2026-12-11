@@ -1,0 +1,45 @@
+[package]
+name = "nest-orders-demo"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.90"
+publish = false
+
+[dependencies]
+class_validator = { package = "nestrs-class-validator", path = "../../../nestrs-class-validator", version = "0.1.2" }
+nest-common = { package = "nestrs-common", path = "../../packages/common" }
+nest-config = { package = "nestrs-config", path = "../../../nestrs-config" }
+nest-core = { package = "nestrs-nest", path = "../../packages/core" }
+nest-dto = { package = "nestrs-dto", path = "../../integration/dto" }
+nest-http-client = { package = "nestrs-axios", path = "../../../nestrs-http-client" }
+nest-jwt = { package = "nestrs-jwt", path = "../../../nestrs-jwt" }
+nest-microservices = { package = "nestrs-nest-microservices", path = "../../packages/microservices", features = ["redis", "nats", "mqtt", "rmq", "kafka", "grpc"] }
+nest-outbox = { package = "nestrs-nest-outbox", path = "../../../nestrs-outbox" }
+nest-platform-hyper = { package = "nestrs-platform-hyper", path = "../../packages/platform-node", features = ["tls"] }
+nest-platform-socket-io = { package = "nestrs-platform-socket-io", path = "../../packages/platform-socket.io" }
+nest-platform-ws = { package = "nestrs-platform-ws", path = "../../packages/platform-ws" }
+nest-passport = { package = "nestrs-passport", path = "../../../nestrs-passport" }
+nest-sea = { package = "nestrs-sea", path = "../../../nestrs-sea" }
+nest-store-kit = { package = "nestrs-store-kit", path = "../../../nestrs-store-kit" }
+nest-swagger = { package = "nestrs-swagger", path = "../../../nestrs-swagger" }
+nest-websockets = { package = "nestrs-websockets", path = "../../packages/websockets" }
+prost = "0.14"
+rcgen = "0.14"
+rdkafka = { version = "0.39", default-features = false, features = ["tokio", "cmake-build"] }
+rusqlite = { version = "0.32", features = ["bundled"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "signal", "time", "net", "io-std", "io-util"] }
+tonic = "0.14"
+tonic-prost = "0.14"
+utoipa = "5"
+
+[build-dependencies]
+prost-build = "0.14"
+tonic-prost-build = "0.14"
+
+[target.'cfg(windows)'.build-dependencies]
+protoc-bin-vendored-win32 = "3"
+
+[dev-dependencies]
+nest-testing = { package = "nestrs-testing", path = "../../packages/testing" }

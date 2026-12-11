@@ -1,0 +1,38 @@
+[package]
+name = "nest-p2-demo"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.90"
+publish = false
+
+[dependencies]
+nest-mcp = { package = "nestrs-nest-mcp", path = "../../../nestrs-mcp" }
+rmcp = { version = "0.8.5", features = ["client", "transport-child-process", "transport-streamable-http-client-reqwest"] }
+schemars = "1"
+serde = { version = "1", features = ["derive"] }
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "sync", "net", "time"] }
+
+[dev-dependencies]
+async-graphql = { version = "7.2.1", default-features = false }
+axum = "0.8"
+bytes = "1"
+elasticsearch = { version = "9.1.0-alpha.1", default-features = false, features = ["rustls-tls"] }
+futures-util = "0.3"
+nest-ai = { package = "nestrs-nest-ai", path = "../../../nestrs-ai", features = ["mcp"] }
+nest-common = { package = "nestrs-common", path = "../../packages/common" }
+nest-core = { package = "nestrs-nest", path = "../../packages/core" }
+nest-drizzle = { package = "nestrs-drizzle", path = "../../../nestrs-drizzle" }
+nest-i18n = { package = "nestrs-i18n", path = "../../../nestrs-i18n" }
+nest-locks = { package = "nestrs-nest-locks", path = "../../../nestrs-locks" }
+nest-mail = { package = "nestrs-nest-mail", path = "../../../nestrs-mail" }
+nest-outbox = { package = "nestrs-nest-outbox", path = "../../../nestrs-outbox" }
+nest-p2-adapters = { package = "nestrs-p2-adapters", path = "../../integration/p2-adapters" }
+nest-platform-hyper = { package = "nestrs-platform-hyper", path = "../../packages/platform-node" }
+nest-storage = { package = "nestrs-nest-storage", path = "../../../nestrs-storage" }
+nest-store-kit = { package = "nestrs-store-kit", path = "../../../nestrs-store-kit" }
+nest-webhooks = { package = "nestrs-nest-webhooks", path = "../../../nestrs-webhooks" }
+nest-workflows = { package = "nestrs-nest-workflows", path = "../../../nestrs-workflows" }
+reqwest = { version = "0.12", default-features = false, features = ["json"] }
+serde_json = "1"
+tempfile = "3"
+tokio-util = "0.7"

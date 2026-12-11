@@ -1,0 +1,39 @@
+[package]
+name = "nestrs-example-auth-sea-server"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+axios = { path = "../../../nestrs-http-client", package = "nestrs-axios", version = "0.2.1" }
+axum = "0.8"
+cache-manager = { package = "nestrs-cache-manager", path = "../../../nestrs-cache-manager" }
+class-transformer = { package = "nestrs-class-transformer", path = "../../../nestrs-class-transformer" }
+class-validator = { package = "nestrs-class-validator", path = "../../../nestrs-class-validator" }
+config = { path = "../../../nestrs-config", package = "nestrs-config", version = "0.2.1" }
+cqrs = { package = "nestrs-cqrs-rs", path = "../../../nestrs-cqrs" }
+event-emitter = { package = "nestrs-event-emitter", path = "../../../nestrs-event-emitter" }
+graphql = { package = "nestrs-graphql-rs", path = "../../../nestrs-graphql" }
+jwt = { path = "../../../nestrs-jwt", package = "nestrs-jwt", version = "0.2.1" }
+mapped-types = { package = "nestrs-mapped-types", path = "../../../nestrs-mapped-types" }
+mongoose = { package = "nestrs-mongoose", path = "../../../nestrs-mongoose" }
+nest-core = { path = "../../packages/core", package = "nestrs-nest", version = "0.2.1" }
+passport = { path = "../../../nestrs-passport", package = "nestrs-passport", version = "0.2.1" }
+pbkdf2 = "0.12"
+schedule = { package = "nestrs-schedule", path = "../../../nestrs-schedule" }
+sea = { path = "../../../nestrs-sea", package = "nestrs-sea", version = "0.2.1" }
+sea-orm = { version = "1.1", default-features = false, features = ["macros", "runtime-tokio-rustls", "sqlx-postgres", "with-uuid"] }
+sequelize = { package = "nestrs-sequelize", path = "../../../nestrs-sequelize" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+serve-static = { package = "nestrs-serve-static", path = "../../../nestrs-serve-static" }
+sha2 = "0.10"
+swagger = { path = "../../../nestrs-swagger", package = "nestrs-swagger", version = "0.2.1" }
+terminus = { package = "nestrs-terminus", path = "../../../nestrs-terminus" }
+throttler = { package = "nestrs-throttler", path = "../../../nestrs-throttler" }
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "signal"] }
+tower-http = { version = "0.6", features = ["cors"] }
+uuid = { version = "1", features = ["v4", "serde"] }
+
+[dev-dependencies]
+tower = { version = "0.5", features = ["util"] }
