@@ -1,7 +1,5 @@
 use axum::Json;
 use axum::http::StatusCode;
-use nest::common::decorators::Injectable;
-use nest::core::metadata::{InjectionToken, ProviderMetadata};
 use sea_orm::{
     ActiveModelTrait,
     ActiveValue::Set,
@@ -25,10 +23,6 @@ use crate::user::password_hasher::PasswordHasher;
 pub struct UserService;
 
 impl UserService {
-    pub fn provider() -> ProviderMetadata {
-        Injectable::new().metadata_for(InjectionToken::of::<Self>())
-    }
-
     pub async fn validate_login(
         state: &AppState,
         email: &str,

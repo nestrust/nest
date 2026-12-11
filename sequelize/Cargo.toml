@@ -1,6 +1,6 @@
 [package]
 name = "nestrs-sequelize"
-version = "0.1.1"
+version = "0.1.2"
 edition.workspace = true
 description = "Rust port of @nestjs/sequelize backed by SeaORM."
 license.workspace = true
@@ -14,7 +14,6 @@ documentation = "https://github.com/nestrust/nest/tree/main/sequelize"
 name = "sequelize"
 
 [dependencies]
-nest = { workspace = true, optional = true }
 once_cell = "1"
 sea-orm = { version = "1.1", default-features = false, features = ["macros", "runtime-tokio-rustls", "sqlx-mysql", "sqlx-postgres", "sqlx-sqlite"] }
 thiserror = "2"
@@ -25,4 +24,4 @@ tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
 
 [features]
 default = []
-nest-bridge = ["dep:nest"]
+nest-bridge = []

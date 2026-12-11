@@ -1,7 +1,5 @@
 use axum::http::{HeaderMap, StatusCode};
 use axum::{Json, extract::Path, extract::State};
-use nest::common::decorators::{Controller, Route};
-use nest::core::metadata::{ControllerMetadata, HandlerId, InjectionToken, RouteMetadata};
 use serde_json::{Value, json};
 
 use crate::app_module::{AppState, http_error};
@@ -13,30 +11,6 @@ use crate::user::user_service::UserService;
 pub struct UserController;
 
 impl UserController {
-    pub fn controller() -> ControllerMetadata {
-        let mut metadata = Controller::new("users").metadata_for(InjectionToken::of::<Self>());
-        metadata
-            .enhancers
-            .guards
-            .push(InjectionToken::of::<crate::auth::guards::JwtAuthGuard>());
-        metadata
-            .enhancers
-            .guards
-            .push(InjectionToken::of::<crate::user::guards::AdminGuard>());
-        metadata
-    }
-
-    pub fn routes_metadata() -> Vec<RouteMetadata> {
-        vec![
-            Route::get("").metadata_for(HandlerId::for_type::<Self>("find_all")),
-            Route::get("profile").metadata_for(HandlerId::for_type::<Self>("profile")),
-            Route::patch("profile").metadata_for(HandlerId::for_type::<Self>("update_profile")),
-            Route::get(":id").metadata_for(HandlerId::for_type::<Self>("find_one")),
-            Route::delete(":id/forever")
-                .metadata_for(HandlerId::for_type::<Self>("delete_forever")),
-        ]
-    }
-
     pub async fn profile(
         State(state): State<AppState>,
         headers: HeaderMap,

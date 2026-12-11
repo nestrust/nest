@@ -1,26 +1,17 @@
 [workspace]
 members = [
-  "cli",
-  "config",
   "cqrs",
   "cqrs-macros",
-  "nest",
-  "nest-macros",
   "schematics",
   "schedule",
   "schedule-macros",
-  "axios",
   "event-emitter",
   "event-emitter-macros",
-  "sea",
   "sea-macros",
-  "swagger",
-  "jwt",
   "cache-manager",
   "cache-manager-macros",
   "throttler",
   "throttler-macros",
-  "passport",
   "elasticsearch",
   "mongoose",
   "graphql",
@@ -44,6 +35,7 @@ members = [
   "examples/auth-sea-server",
 ]
 resolver = "3"
+exclude = ["nest-rust-core", "nest-rust-core/packages/*"]
 
 [workspace.package]
 version = "0.1.0"
@@ -58,32 +50,32 @@ exclude = [
 ]
 
 [workspace.dependencies]
-config = { path = "config", package = "nestrs-config", version = "0.1.1" }
-cqrs = { path = "cqrs", package = "nestrs-cqrs-rs", version = "0.1.1" }
+config = { path = "nest-rust-core/packages/config", package = "nestrs-config", version = "0.2.1" }
+cqrs = { path = "cqrs", package = "nestrs-cqrs-rs", version = "0.2.0" }
 cqrs-macros = { path = "cqrs-macros", package = "nestrs-cqrs-macros", version = "0.1.0" }
-nest = { path = "nest", package = "nestrs-nest", version = "0.1.1" }
-nest-macros = { path = "nest-macros", package = "nestrs-nest-macros", version = "0.1.0" }
-schematics = { path = "schematics", package = "nestrs-schematics", version = "0.1.1" }
+nest-core = { path = "nest-rust-core/packages/core", package = "nestrs-nest", version = "0.2.1" }
+nest-testing = { path = "nest-rust-core/packages/testing", package = "nestrs-testing", version = "0.1.0" }
+schematics = { path = "schematics", package = "nestrs-schematics", version = "0.1.2" }
 schedule = { path = "schedule", package = "nestrs-schedule", version = "0.1.1" }
 schedule-macros = { path = "schedule-macros", package = "nestrs-schedule-macros", version = "0.1.0" }
-axios = { path = "axios", package = "nestrs-axios", version = "0.1.1" }
+axios = { path = "nest-rust-core/packages/http-client", package = "nestrs-axios", version = "0.2.1" }
 event-emitter = { path = "event-emitter", package = "nestrs-event-emitter", version = "0.1.1" }
 event-emitter-macros = { path = "event-emitter-macros", package = "nestrs-event-emitter-macros", version = "0.1.0" }
-sea = { path = "sea", package = "nestrs-sea", version = "0.1.1" }
+sea = { path = "nest-rust-core/packages/sea", package = "nestrs-sea", version = "0.2.1" }
 sea-macros = { path = "sea-macros", package = "nestrs-sea-macros", version = "0.1.0" }
-swagger = { path = "swagger", package = "nestrs-swagger", version = "0.1.3" }
-jwt = { path = "jwt", package = "nestrs-jwt", version = "0.1.1" }
+swagger = { path = "nest-rust-core/packages/swagger", package = "nestrs-swagger", version = "0.2.1" }
+jwt = { path = "nest-rust-core/packages/jwt", package = "nestrs-jwt", version = "0.2.1" }
 cache-manager = { path = "cache-manager", package = "nestrs-cache-manager", version = "0.1.1" }
 cache-manager-macros = { path = "cache-manager-macros", package = "nestrs-cache-manager-macros", version = "0.1.0" }
 throttler = { path = "throttler", package = "nestrs-throttler", version = "0.1.1" }
 throttler-macros = { path = "throttler-macros", package = "nestrs-throttler-macros", version = "0.1.0" }
-passport = { path = "passport", package = "nestrs-passport", version = "0.1.1" }
+passport = { path = "nest-rust-core/packages/passport", package = "nestrs-passport", version = "0.2.1" }
 elasticsearch = { path = "elasticsearch", package = "nestrs-elasticsearch", version = "0.1.1" }
 mongoose = { path = "mongoose", package = "nestrs-mongoose", version = "0.1.1" }
 graphql = { path = "graphql", package = "nestrs-graphql-rs", version = "0.1.1" }
 mapped-types = { path = "mapped-types", package = "nestrs-mapped-types", version = "0.1.1" }
 serve-static = { path = "serve-static", package = "nestrs-serve-static", version = "0.1.1" }
-sequelize = { path = "sequelize", package = "nestrs-sequelize", version = "0.1.1" }
+sequelize = { path = "sequelize", package = "nestrs-sequelize", version = "0.1.2" }
 bull = { path = "bull", package = "nestrs-bull", version = "0.1.1" }
 bull-macros = { path = "bull-macros", package = "nestrs-bull-macros", version = "0.1.0" }
 class-validator = { path = "class-validator", package = "nestrs-class-validator", version = "0.1.2" }

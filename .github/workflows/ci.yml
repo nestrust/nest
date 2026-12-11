@@ -10,11 +10,13 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: nest
+        working-directory: nest-rust-core
 
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          submodules: recursive
 
       - name: Install Rust
         working-directory: .
@@ -24,19 +26,19 @@ jobs:
         uses: taiki-e/install-action@cargo-llvm-cov
 
       - name: Check formatting
-        run: cargo fmt --check
+        run: cargo fmt -p nestrs-nest -p nestrs-nest-macros --check
 
       - name: Run clippy
-        run: cargo clippy --all-targets -- -D warnings
+        run: cargo clippy --locked -p nestrs-nest -p nestrs-nest-macros --all-targets -- -D warnings
 
       - name: Run tests
-        run: cargo test
+        run: cargo test --locked -p nestrs-nest -p nestrs-nest-macros
 
       - name: Generate coverage
-        run: cargo llvm-cov --lcov --output-path lcov.info
+        run: cargo llvm-cov --locked -p nestrs-nest -p nestrs-nest-macros --lcov --output-path lcov.info
 
       - name: Upload coverage artifact
         uses: actions/upload-artifact@v4
         with:
           name: nest-lcov
-          path: nest/lcov.info
+          path: nest-rust-core/lcov.info

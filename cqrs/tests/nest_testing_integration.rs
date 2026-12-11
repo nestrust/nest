@@ -1,10 +1,6 @@
-use cqrs::{
-    CommandBus, CommandHandler, NestModuleMetadata, NestModuleRef, NestProviderDescriptor,
-    NestProviderScope, NestProviderToken, NestTestingModule, NestTestingModuleBuilderPlaceholder,
-};
-
-struct AppModule;
-struct CqrsGateway;
+use cqrs::{CommandBus, CommandHandler, CqrsModule, NestProviderToken};
+use nest_testing::Test;
+use std::sync::Mutex;
 
 #[derive(Clone, Debug, PartialEq, Eq)]
 struct PingCommand {
@@ -19,25 +15,19 @@ impl CommandHandler<PingCommand, String> for PingHandler {
     }
 }
 
-#[test]
-fn cqrs_public_reexports_support_nest_testing_and_command_bus() {
-    let imported_module = NestModuleMetadata::new("app", "AppModule")
-        .with_provider(NestProviderDescriptor::of::<AppModule>().named("AppModule"));
-    let provider = NestProviderDescriptor::of::<CqrsGateway>()
-        .named("CqrsGateway")
-        .scoped(NestProviderScope::Request);
-
-    let testing_module = NestTestingModuleBuilderPlaceholder::new()
-        .import(imported_module)
-        .provider(provider.clone())
-        .compile();
-
-    assert_eq!(testing_module.module_id().as_str(), "testing");
-    assert_eq!(testing_module.metadata().imports()[0].as_str(), "app");
-    assert_eq!(testing_module.metadata().providers(), &[provider]);
-    assert!(!testing_module.contains_provider(&NestProviderToken::of::<CqrsGateway>()));
-
-    let mut command_bus = CommandBus::new();
+#[tokio::test]
+async fn cqrs_native_testing_module_exposes_the_command_bus() {
+    let module = Test::createTestingModule(CqrsModule::definition())
+        .compile(Default::default())
+        .await
+        .expect("CQRS native module should compile");
+    let bus = module
+        .get(&NestProviderToken::of::<Mutex<CommandBus>>(), None)
+        .and_then(|instance| instance.one())
+        .expect("command bus provider")
+        .downcast::<Mutex<CommandBus>>()
+        .expect("command bus type");
+    let mut command_bus = bus.lock().expect("command bus lock");
     command_bus.bind::<PingCommand, String, _>(PingHandler);
 
     let result = command_bus

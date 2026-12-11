@@ -261,7 +261,7 @@ impl NativeNestAddCollection {
 
     pub const fn dependency_line(self) -> Option<&'static str> {
         match self {
-            Self::Axios => Some("axios = { package = \"nestrs-axios\", version = \"0.1.0\" }"),
+            Self::Axios => Some("axios = { package = \"nestrs-axios\", version = \"0.2.1\" }"),
             Self::Bull => Some("bull = { package = \"nestrs-bull\", version = \"0.1.0\" }"),
             Self::CacheManager => {
                 Some("cache_manager = { package = \"nestrs-cache-manager\", version = \"0.1.0\" }")
@@ -272,8 +272,8 @@ impl NativeNestAddCollection {
             Self::ClassValidator => Some(
                 "class_validator = { package = \"nestrs-class-validator\", version = \"0.1.0\" }",
             ),
-            Self::Config => Some("config = { package = \"nestrs-config\", version = \"0.1.0\" }"),
-            Self::Cqrs => Some("cqrs = \"0.1.0\""),
+            Self::Config => Some("config = { package = \"nestrs-config\", version = \"0.2.1\" }"),
+            Self::Cqrs => Some("cqrs = { package = \"nestrs-cqrs-rs\", version = \"0.2.0\" }"),
             Self::Elasticsearch => Some(
                 "elasticsearch_nest = { package = \"nestrs-elasticsearch\", version = \"0.1.0\" }",
             ),
@@ -281,9 +281,9 @@ impl NativeNestAddCollection {
                 Some("event_emitter = { package = \"nestrs-event-emitter\", version = \"0.1.0\" }")
             }
             Self::Graphql => {
-                Some("graphql_nest = { package = \"nestrs-graphql\", version = \"0.1.0\" }")
+                Some("graphql_nest = { package = \"nestrs-graphql-rs\", version = \"0.1.0\" }")
             }
-            Self::Jwt => Some("jwt = { package = \"nestrs-jwt\", version = \"0.1.0\" }"),
+            Self::Jwt => Some("jwt = { package = \"nestrs-jwt\", version = \"0.2.1\" }"),
             Self::MappedTypes => {
                 Some("mapped_types = { package = \"nestrs-mapped-types\", version = \"0.1.0\" }")
             }
@@ -291,19 +291,19 @@ impl NativeNestAddCollection {
                 Some("mongoose_nest = { package = \"nestrs-mongoose\", version = \"0.1.0\" }")
             }
             Self::Passport => {
-                Some("passport = { package = \"nestrs-passport\", version = \"0.1.0\" }")
+                Some("passport = { package = \"nestrs-passport\", version = \"0.2.1\" }")
             }
             Self::Schedule => {
                 Some("schedule = { package = \"nestrs-schedule\", version = \"0.1.0\" }")
             }
             Self::Sequelize => {
-                Some("sequelize = { package = \"nestrs-sequelize\", version = \"0.1.0\" }")
+                Some("sequelize = { package = \"nestrs-sequelize\", version = \"0.1.2\" }")
             }
             Self::ServeStatic => {
                 Some("serve_static = { package = \"nestrs-serve-static\", version = \"0.1.0\" }")
             }
             Self::Swagger => {
-                Some("swagger = { package = \"nestrs-swagger\", version = \"0.1.0\" }")
+                Some("swagger = { package = \"nestrs-swagger\", version = \"0.2.1\" }")
             }
             Self::Terminus => {
                 Some("terminus = { package = \"nestrs-terminus\", version = \"0.1.0\" }")
@@ -311,14 +311,24 @@ impl NativeNestAddCollection {
             Self::Throttler => {
                 Some("throttler = { package = \"nestrs-throttler\", version = \"0.1.0\" }")
             }
-            Self::Microservices
-            | Self::Nest
-            | Self::PlatformAxum
-            | Self::PlatformActix
-            | Self::PlatformSocketIo
-            | Self::PlatformWs
-            | Self::Testing
-            | Self::Websockets => Some("nest = \"0.1.0\""),
+            Self::Microservices => Some(
+                "nest_microservices = { package = \"nestrs-nest-microservices\", version = \"0.1.0\" }",
+            ),
+            Self::Nest => Some("nest_core = { package = \"nestrs-nest\", version = \"0.2.1\" }"),
+            Self::PlatformAxum => Some("axum = \"0.8\""),
+            Self::PlatformActix => Some("actix-web = \"4\""),
+            Self::PlatformSocketIo => Some(
+                "nest_platform_socket_io = { package = \"nestrs-platform-socket-io\", version = \"0.1.0\" }",
+            ),
+            Self::PlatformWs => {
+                Some("nest_platform_ws = { package = \"nestrs-platform-ws\", version = \"0.1.0\" }")
+            }
+            Self::Testing => {
+                Some("nest_testing = { package = \"nestrs-testing\", version = \"0.1.0\" }")
+            }
+            Self::Websockets => {
+                Some("nest_websockets = { package = \"nestrs-websockets\", version = \"0.1.0\" }")
+            }
         }
     }
 
@@ -431,33 +441,21 @@ fn replace_module_with_runtime_facade(
 fn render_runtime_facade(collection: NativeNestAddCollection) -> String {
     match collection {
         NativeNestAddCollection::Config => r#"pub use config::{
-    ConfigFactoryRegistration, ConfigModuleError, ConfigModuleOptions, ConfigObject,
-    ConfigService, DynamicModule,
+    ConfigFactoryRegistration, ConfigModuleError, ConfigModuleOptions, ConfigService,
+    ModuleDefinition,
 };
 
 pub struct ConfigModule;
 
 impl ConfigModule {
     pub const fn name() -> &'static str {
-        config::ConfigModule::name()
+        "ConfigModule"
     }
 
-    pub fn for_root(options: ConfigModuleOptions) -> Result<DynamicModule, ConfigModuleError> {
+    pub fn for_root(
+        options: ConfigModuleOptions,
+    ) -> Result<(ModuleDefinition, std::sync::Arc<ConfigService>), ConfigModuleError> {
         config::ConfigModule::for_root(options)
-    }
-
-    pub fn for_feature(registration: ConfigFactoryRegistration) -> DynamicModule {
-        config::ConfigModule::for_feature(registration)
-    }
-
-    pub fn create_config_service(
-        options: &ConfigModuleOptions,
-    ) -> Result<ConfigService, ConfigModuleError> {
-        config::ConfigModule::create_config_service(options)
-    }
-
-    pub fn env_variables_loaded() -> bool {
-        config::ConfigModule::env_variables_loaded()
     }
 }
 "#
@@ -489,9 +487,7 @@ impl CqrsModule {
 }
 "#
         .to_string(),
-        NativeNestAddCollection::Microservices => r#"pub use nest::microservices::{
-    ClientOptions, ClientProviderOptions, ClientsDynamicModule, ClientsModule, ClientsModuleOptions,
-};
+        NativeNestAddCollection::Microservices => r#"pub use nest_microservices::{ClientOptions, ClientProxyFactory, ClientTCP, ClientTcpOptions};
 
 pub struct MicroservicesModule;
 
@@ -500,11 +496,8 @@ impl MicroservicesModule {
         "MicroservicesModule"
     }
 
-    pub fn register_default_tcp_client() -> ClientsDynamicModule {
-        ClientsModule::register(ClientsModuleOptions::Clients(vec![ClientProviderOptions::new(
-            "MATH_SERVICE",
-            ClientOptions::default(),
-        )]))
+    pub fn register_default_tcp_client() -> ClientTCP {
+        ClientTCP::new(([127, 0, 0, 1], 3000).into(), ClientTcpOptions::default())
     }
 }
 "#
@@ -807,19 +800,20 @@ mod tests {
         };
         let manifest = manifest
             .replace(
-                "config = { package = \"nestrs-config\", version = \"0.1.0\" }",
+                "config = { package = \"nestrs-config\", version = \"0.2.1\" }",
                 &format!(
                     "config = {{ package = \"nestrs-config\", path = \"{}\" }}",
-                    workspace_path("config")
+                    workspace_path("nest-rust-core/packages/config")
                 ),
             )
             .replace(
-                "cqrs = \"0.1.0\"",
-                &format!("cqrs = {{ path = \"{}\" }}", workspace_path("cqrs")),
+                "cqrs = { package = \"nestrs-cqrs-rs\", version = \"0.2.0\" }",
+                &format!("cqrs = {{ package = \"nestrs-cqrs-rs\", path = \"{}\" }}", workspace_path("cqrs")),
             )
             .replace(
-                "nest = \"0.1.0\"",
-                &format!("nest = {{ path = \"{}\" }}", workspace_path("nest")),
+                "nest_microservices = { package = \"nestrs-nest-microservices\", version = \"0.1.0\" }",
+                &format!("nest_microservices = {{ package = \"nestrs-nest-microservices\", path = \"{}\" }}",
+                    workspace_path("nest-rust-core/packages/microservices")),
             );
         std::fs::write(manifest_path, manifest).expect("manifest should be patched for smoke");
     }
@@ -926,7 +920,7 @@ mod tests {
         assert!(
             cargo_toml
                 .contents
-                .contains("config = { package = \"nestrs-config\", version = \"0.1.0\" }")
+                .contains("config = { package = \"nestrs-config\", version = \"0.2.1\" }")
         );
     }
 
@@ -959,7 +953,7 @@ mod tests {
                     .ends_with(Path::new("src/microservices/microservices_module.rs"))
             })
             .expect("microservices module should be generated");
-        assert!(module.contents.contains("nest::microservices::{"));
+        assert!(module.contents.contains("nest_microservices::{"));
         assert!(module.contents.contains("register_default_tcp_client"));
 
         let app_module = files
@@ -977,7 +971,7 @@ mod tests {
             .iter()
             .find(|file| file.path.ends_with(Path::new("Cargo.toml")))
             .expect("cargo mutation should be generated");
-        assert!(cargo_toml.contents.contains("nest = \"0.1.0\""));
+        assert!(cargo_toml.contents.contains("nestrs-nest-microservices"));
     }
 
     #[test]
@@ -1031,7 +1025,7 @@ mod tests {
         assert_eq!(
             second_cargo
                 .contents
-                .matches("config = { package = \"nestrs-config\", version = \"0.1.0\" }")
+                .matches("config = { package = \"nestrs-config\", version = \"0.2.1\" }")
                 .count(),
             1
         );
@@ -1139,7 +1133,7 @@ mod tests {
             .iter()
             .find(|file| file.path.ends_with(Path::new("Cargo.toml")))
             .expect("cargo mutation should be generated");
-        assert!(cargo_toml.contents.contains("nest = \"0.1.0\""));
+        assert!(cargo_toml.contents.contains("nestrs-websockets"));
         assert!(!files.iter().any(|file| {
             file.path
                 .ends_with(Path::new("src/websockets/websockets_module.rs"))
@@ -1174,7 +1168,7 @@ mod tests {
         assert!(
             files[0]
                 .contents
-                .contains("swagger = { package = \"nestrs-swagger\", version = \"0.1.0\" }")
+                .contains("swagger = { package = \"nestrs-swagger\", version = \"0.2.1\" }")
         );
     }
 

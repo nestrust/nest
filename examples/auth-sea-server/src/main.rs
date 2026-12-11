@@ -39,72 +39,23 @@ async fn shutdown_signal() {
 mod tests {
     use axum::body::{Body, to_bytes};
     use axum::http::{Request, StatusCode};
-    use nest::core::metadata::{HandlerId, InjectionToken, ModuleId};
     use tower::ServiceExt;
-
-    use crate::auth::auth_controller::AuthController;
-    use crate::auth::auth_service::AuthService;
-    use crate::user::user_controller::UserController;
-    use crate::user::user_service::UserService;
 
     use super::AppModule;
 
-    #[test]
-    fn app_modules_register_nest_decorator_metadata() {
-        let registry = AppModule::metadata_registry();
-
-        let auth_module = registry
-            .module(&ModuleId::of::<crate::auth::AuthModule>())
+    #[tokio::test]
+    async fn user_profile_requires_a_token() {
+        let app = AppModule::bootstrap().await.into_router();
+        let response = app
+            .oneshot(
+                Request::builder()
+                    .uri("/users/profile")
+                    .body(Body::empty())
+                    .unwrap(),
+            )
+            .await
             .unwrap();
-        assert!(
-            auth_module
-                .controllers
-                .iter()
-                .any(|controller| controller.token == InjectionToken::of::<AuthController>())
-        );
-        assert!(
-            auth_module
-                .providers
-                .iter()
-                .any(|provider| provider.token == InjectionToken::of::<AuthService>())
-        );
-        assert!(
-            auth_module
-                .exports
-                .contains(&InjectionToken::of::<AuthService>())
-        );
-
-        let user_module = registry
-            .module(&ModuleId::of::<crate::user::UserModule>())
-            .unwrap();
-        assert!(
-            user_module
-                .controllers
-                .iter()
-                .any(|controller| controller.token == InjectionToken::of::<UserController>())
-        );
-        assert!(
-            user_module
-                .providers
-                .iter()
-                .any(|provider| provider.token == InjectionToken::of::<UserService>())
-        );
-        assert!(
-            user_module
-                .exports
-                .contains(&InjectionToken::of::<UserService>())
-        );
-
-        assert!(
-            registry
-                .route(&HandlerId::for_type::<AuthController>("login"))
-                .is_some()
-        );
-        assert!(
-            registry
-                .route(&HandlerId::for_type::<UserController>("profile"))
-                .is_some()
-        );
+        assert_eq!(response.status(), StatusCode::UNAUTHORIZED);
     }
 
     #[tokio::test]

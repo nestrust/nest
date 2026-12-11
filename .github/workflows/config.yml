@@ -6,15 +6,13 @@ on:
       - ".github/workflows/config.yml"
       - "Cargo.toml"
       - "Cargo.lock"
-      - "config/**"
-      - "nest/**"
+      - "nest-rust-core/**"
   pull_request:
     paths:
       - ".github/workflows/config.yml"
       - "Cargo.toml"
       - "Cargo.lock"
-      - "config/**"
-      - "nest/**"
+      - "nest-rust-core/**"
   workflow_dispatch:
 
 jobs:
@@ -23,11 +21,13 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: .
+        working-directory: nest-rust-core
 
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          submodules: recursive
 
       - name: Install Rust
         working-directory: .

@@ -5,30 +5,30 @@ edition = "2024"
 publish = false
 
 [dependencies]
-axios = { package = "nestrs-axios", path = "../../axios" }
+axios.workspace = true
 axum = "0.8"
 cache-manager = { package = "nestrs-cache-manager", path = "../../cache-manager" }
 class-transformer = { package = "nestrs-class-transformer", path = "../../class-transformer" }
 class-validator = { package = "nestrs-class-validator", path = "../../class-validator" }
-config = { package = "nestrs-config", path = "../../config" }
+config.workspace = true
 cqrs = { package = "nestrs-cqrs-rs", path = "../../cqrs" }
 event-emitter = { package = "nestrs-event-emitter", path = "../../event-emitter" }
 graphql = { package = "nestrs-graphql-rs", path = "../../graphql" }
-jwt = { package = "nestrs-jwt", path = "../../jwt" }
+jwt.workspace = true
 mapped-types = { package = "nestrs-mapped-types", path = "../../mapped-types" }
 mongoose = { package = "nestrs-mongoose", path = "../../mongoose" }
-nest = { package = "nestrs-nest", path = "../../nest" }
-passport = { package = "nestrs-passport", path = "../../passport" }
+nest-core.workspace = true
+passport.workspace = true
 pbkdf2 = "0.12"
 schedule = { package = "nestrs-schedule", path = "../../schedule" }
-sea = { package = "nestrs-sea", path = "../../sea" }
+sea.workspace = true
 sea-orm = { version = "1.1", default-features = false, features = ["macros", "runtime-tokio-rustls", "sqlx-postgres", "with-uuid"] }
 sequelize = { package = "nestrs-sequelize", path = "../../sequelize" }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 serve-static = { package = "nestrs-serve-static", path = "../../serve-static" }
 sha2 = "0.10"
-swagger = { package = "nestrs-swagger", path = "../../swagger" }
+swagger.workspace = true
 terminus = { package = "nestrs-terminus", path = "../../terminus" }
 throttler = { package = "nestrs-throttler", path = "../../throttler" }
 tokio = { version = "1", features = ["macros", "rt-multi-thread", "signal"] }

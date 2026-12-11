@@ -1,7 +1,7 @@
 # Nestrs
 
 Rust workspace for the NestJS port and its ecosystem crates. The root workspace
-contains the compatibility crates and CRUD backends. The NestJS 12.6.3 workspace
+contains ecosystem crates and the CRUD backends. The NestJS 12.6.3 workspace
 is pinned at `nest-rust-core/` as a Git submodule.
 
 ```sh

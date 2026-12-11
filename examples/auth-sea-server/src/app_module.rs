@@ -7,9 +7,7 @@ use cache_manager::{CacheManager, CacheManagerOptions};
 use config::{ConfigModule, ConfigModuleOptions, ConfigService};
 use event_emitter::{ConstructorOptions, EventEmitter2};
 use jwt::JwtService;
-use nest::common::decorators::Module;
-use nest::core::metadata::{MetadataRegistry, ModuleId, ModuleMetadata};
-use sea::{DataSourceNameRegistry, SeaCoreModule, SeaModuleOptions};
+use sea::data_sources::{DataSourceNameRegistry, SeaCoreModule, SeaModuleOptions};
 use sea_orm::ConnectOptions;
 use sea_orm::DatabaseConnection;
 use serde_json::{Value, json};
@@ -44,23 +42,7 @@ pub struct AppModule {
 }
 
 impl AppModule {
-    pub fn metadata() -> ModuleMetadata {
-        Module::new()
-            .with_import(ModuleId::of::<UserModule>())
-            .with_import(ModuleId::of::<AuthModule>())
-            .metadata_for(ModuleId::of::<Self>())
-    }
-
-    pub fn metadata_registry() -> MetadataRegistry {
-        let mut registry = MetadataRegistry::new();
-        registry.register_module(Self::metadata());
-        UserModule::register_metadata(&mut registry);
-        AuthModule::register_metadata(&mut registry);
-        registry
-    }
-
     pub async fn bootstrap() -> Self {
-        let _metadata_registry = Self::metadata_registry();
         let config = create_config_service();
         let database_url = config_string(&config, "NESTRS_EXAMPLE_DATABASE_URL")
             .unwrap_or_else(|| DEFAULT_DATABASE_URL.to_string());
@@ -144,19 +126,17 @@ impl DatabaseModule {
     }
 }
 
-fn create_config_service() -> ConfigService {
-    ConfigModule::create_config_service(&ConfigModuleOptions {
+fn create_config_service() -> Arc<ConfigService> {
+    ConfigModule::for_root(ConfigModuleOptions {
         cache: true,
         ..Default::default()
     })
-    .unwrap_or_else(|_| ConfigService::default())
+    .map(|(_, service)| service)
+    .unwrap_or_default()
 }
 
 fn config_string(config: &ConfigService, key: &str) -> Option<String> {
-    let mut config = config.clone();
-    config
-        .get(key)
-        .and_then(|value| value.as_str().map(ToOwned::to_owned))
+    config.get_typed(key).ok().flatten()
 }
 
 pub fn database(state: &AppState) -> Result<&DatabaseConnection, (StatusCode, Json<Value>)> {

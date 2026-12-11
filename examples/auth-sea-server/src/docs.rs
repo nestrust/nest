@@ -3,7 +3,7 @@ use axum::http::{StatusCode, header};
 use axum::response::{Html, IntoResponse, Response};
 use axum::routing::get;
 use serde_json::{Value, json};
-use swagger::{DocumentBuilder, SwaggerController, SwaggerModule, SwaggerRoute};
+use swagger::openapi::{DocumentBuilder, SwaggerController, SwaggerModule, SwaggerRoute};
 
 use crate::app_module::AppState;
 use crate::auth::dtos::{

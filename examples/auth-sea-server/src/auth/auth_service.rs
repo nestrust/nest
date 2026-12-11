@@ -1,7 +1,5 @@
 use axum::Json;
 use axum::http::StatusCode;
-use nest::common::decorators::Injectable;
-use nest::core::metadata::{DependencyMetadata, InjectionToken, ProviderMetadata};
 use sea_orm::{ConnectionTrait, DbBackend, Statement};
 use serde_json::{Value, json};
 
@@ -12,14 +10,6 @@ use crate::user::{AuthUser, PasswordHasher, UserService};
 pub struct AuthService;
 
 impl AuthService {
-    pub fn provider() -> ProviderMetadata {
-        Injectable::new()
-            .metadata_for(InjectionToken::of::<Self>())
-            .with_dependency(DependencyMetadata::required(InjectionToken::of::<
-                UserService,
-            >()))
-    }
-
     pub async fn login(
         state: &AppState,
         user: &AuthUser,

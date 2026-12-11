@@ -76,3 +76,5 @@ Source cloned from `https://github.com/nestjs/schematics` into `../schematics-up
 - [x] Verify `--flat`, `--no-spec`, `--path`, alias handling for simple generation cases.
 - [x] Verify monorepo app/library generation.
 - [x] Verify resource generation for REST, microservice, GraphQL code first, GraphQL schema first, and WebSocket modes.
+
+- [x] Generate native Core and adapter dependency entries on the consolidated release line. Compile generated Config, CQRS, and Microservices modules in a consumer project.

@@ -1,8 +1,6 @@
 use axum::http::{HeaderMap, HeaderValue, StatusCode, header};
 use axum::response::{IntoResponse, Response};
 use axum::{Json, extract::Path, extract::State};
-use nest::common::decorators::{Controller, Route};
-use nest::core::metadata::{ControllerMetadata, HandlerId, InjectionToken, RouteMetadata};
 use serde_json::{Value, json};
 
 use crate::app_module::{AppState, http_error};
@@ -17,50 +15,6 @@ use crate::user::UserService;
 pub struct AuthController;
 
 impl AuthController {
-    pub fn controller() -> ControllerMetadata {
-        let mut metadata = Controller::new("auth").metadata_for(InjectionToken::of::<Self>());
-        metadata
-            .enhancers
-            .guards
-            .push(InjectionToken::of::<crate::auth::guards::RateLimitGuard>());
-        metadata
-    }
-
-    pub fn routes_metadata() -> Vec<RouteMetadata> {
-        vec![
-            Route::post("login/:mode")
-                .with_status(200)
-                .metadata_for(HandlerId::for_type::<Self>("login")),
-            Route::post("logout")
-                .with_status(200)
-                .metadata_for(HandlerId::for_type::<Self>("logout")),
-            Route::patch("tokens/:mode")
-                .with_status(200)
-                .metadata_for(HandlerId::for_type::<Self>("refresh_token")),
-            Route::post("register/email")
-                .with_status(200)
-                .metadata_for(HandlerId::for_type::<Self>("register_email")),
-            Route::post("email/get-verification-token")
-                .with_status(200)
-                .metadata_for(HandlerId::for_type::<Self>("get_verification_token")),
-            Route::post("email/active")
-                .with_status(200)
-                .metadata_for(HandlerId::for_type::<Self>("active_email")),
-            Route::post("password/forgot")
-                .with_status(200)
-                .metadata_for(HandlerId::for_type::<Self>("forgot_password")),
-            Route::patch("password/reset")
-                .with_status(200)
-                .metadata_for(HandlerId::for_type::<Self>("reset_password")),
-            Route::patch("password/change")
-                .with_status(200)
-                .metadata_for(HandlerId::for_type::<Self>("change_password")),
-            Route::get("tokens/check")
-                .with_status(200)
-                .metadata_for(HandlerId::for_type::<Self>("check")),
-        ]
-    }
-
     pub async fn login(
         State(state): State<AppState>,
         headers: HeaderMap,

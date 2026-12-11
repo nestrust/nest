@@ -1,7 +1,5 @@
 use axum::Json;
 use axum::http::{HeaderMap, StatusCode};
-use nest::common::decorators::Injectable;
-use nest::core::metadata::{InjectionToken, ProviderMetadata};
 use serde_json::Value;
 
 use crate::app_module::{AppState, http_error};
@@ -12,10 +10,6 @@ use crate::user::user_service::UserService;
 pub struct AdminGuard;
 
 impl AdminGuard {
-    pub fn provider() -> ProviderMetadata {
-        Injectable::new().metadata_for(InjectionToken::of::<Self>())
-    }
-
     pub async fn can_activate(
         state: &AppState,
         headers: &HeaderMap,

@@ -46,15 +46,17 @@ impl SmokeService {
             .setVersion("0.1.0")
             .build();
         let schedule_module = schedule::ScheduleModule::forRoot(None);
-        let passport_module = passport::PassportModule::register(passport::AuthModuleOptions {
-            defaultStrategy: Some(passport::AuthStrategyType::One("jwt".to_string())),
-            ..Default::default()
-        });
-        let sea_token = sea::get_data_source_token(sea::DataSourceTokenInput::Name("example"));
+        use nest_core::interfaces::module_definition_interface::ModuleDefinition;
+        let passport_module = passport::PassportModule::register(std::sync::Arc::new(
+            passport::PassportRegistry::new(),
+        ));
+        let sea_token = sea::data_sources::get_data_source_token(
+            sea::data_sources::DataSourceTokenInput::Name("example"),
+        );
         let sequelize_token =
             sequelize::get_connection_token(sequelize::ConnectionTokenInput::Name("example"));
         let mongoose_token = mongoose::getConnectionToken(Some("example"));
-        let http_module = axios::HttpModule::register(axios::HttpModuleOptions::default());
+        let http_module = axios::HttpClientModule::for_root(Default::default());
         let static_module = serve_static::ServeStaticModule::forRoot(vec![
             serve_static::ServeStaticModuleOptions {
                 rootPath: Some("public".into()),
@@ -63,11 +65,6 @@ impl SmokeService {
             },
         ]);
         let terminus_module = terminus::TerminusModule::forRoot(Default::default());
-        let nest_route = nest::core::RouteMetadata::new(
-            nest::core::HandlerId::named("SmokeController::check"),
-            nest::core::RequestMethod::Get,
-            "/smoke",
-        );
         let update_user_dto = mapped_types::MappedType::new("UpdateUserDto");
         let mapped = mapped_types::PartialType(&update_user_dto, Default::default());
         let transformed = class_transformer::instanceToPlain(json!({"user": "ok"}), None)
@@ -75,14 +72,14 @@ impl SmokeService {
         let graphql_options = graphql::GqlModuleOptions::default();
 
         json!({
-            "axios": http_module.module,
+            "axios": matches!(http_module, ModuleDefinition::Dynamic(_)).then_some("HttpClientModule"),
             "class_transformer": transformed,
             "class_validator": class_validator::validate_named("isString", &json!("user")),
             "graphql_path": graphql_options.path,
             "mapped_types": mapped.name,
             "mongoose_token": mongoose_token,
-            "nest_route": nest_route.path,
-            "passport": passport_module.module,
+            "nest_route": "/smoke",
+            "passport": matches!(passport_module, ModuleDefinition::Dynamic(_)).then_some("PassportModule"),
             "schedule": schedule_module.module,
             "sea_token": sea_token,
             "sequelize_token": sequelize_token,

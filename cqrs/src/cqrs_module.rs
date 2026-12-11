@@ -3,7 +3,11 @@ use crate::event_bus::EventBus;
 use crate::interfaces::{CqrsModuleAsyncOptions, CqrsModuleOptions};
 use crate::query_bus::QueryBus;
 use crate::services::{ExplorerService, ProvidersIntrospectionResult};
-use nest::core::{InjectionToken, ModuleId, ModuleMetadata, ProviderMetadata};
+use nest_core::{
+    injector::instance_wrapper::InjectionToken,
+    interfaces::module_definition_interface::{ModuleDefinition, ModuleMetadata, NativeProvider},
+};
+use std::sync::{Arc, Mutex};
 
 pub struct CqrsModule {
     options: CqrsModuleOptions,
@@ -28,20 +32,39 @@ impl CqrsModule {
     }
 
     pub fn module_metadata() -> ModuleMetadata {
-        let command_bus = InjectionToken::of::<CommandBus>();
-        let query_bus = InjectionToken::of::<QueryBus>();
-        let event_bus = InjectionToken::of::<EventBus>();
-        let explorer_service = InjectionToken::of::<ExplorerService>();
+        let mut module = ModuleMetadata::new::<CqrsModule>("CqrsModule");
+        module.providers = vec![
+            NativeProvider::value(
+                InjectionToken::of::<Mutex<CommandBus>>(),
+                "CommandBus",
+                Arc::new(Mutex::new(CommandBus::new())),
+            ),
+            NativeProvider::value(
+                InjectionToken::of::<Mutex<QueryBus>>(),
+                "QueryBus",
+                Arc::new(Mutex::new(QueryBus::new())),
+            ),
+            NativeProvider::value(
+                InjectionToken::of::<Mutex<EventBus>>(),
+                "EventBus",
+                Arc::new(Mutex::new(EventBus::new())),
+            ),
+            NativeProvider::value(
+                InjectionToken::of::<Mutex<ExplorerService>>(),
+                "ExplorerService",
+                Arc::new(Mutex::new(ExplorerService::new())),
+            ),
+        ];
+        module.exports = module
+            .providers
+            .iter()
+            .map(|provider| provider.registration.token.clone())
+            .collect();
+        module
+    }
 
-        ModuleMetadata::new(ModuleId::of::<CqrsModule>())
-            .with_provider(ProviderMetadata::new(command_bus.clone()))
-            .with_provider(ProviderMetadata::new(query_bus.clone()))
-            .with_provider(ProviderMetadata::new(event_bus.clone()))
-            .with_provider(ProviderMetadata::new(explorer_service.clone()))
-            .with_export(command_bus)
-            .with_export(query_bus)
-            .with_export(event_bus)
-            .with_export(explorer_service)
+    pub fn definition() -> ModuleDefinition {
+        ModuleDefinition::static_module(Self::module_metadata())
     }
 
     pub fn with_explorer(options: CqrsModuleOptions, explorer_service: ExplorerService) -> Self {
@@ -253,14 +276,14 @@ mod tests {
         let provider_tokens: Vec<_> = metadata
             .providers
             .iter()
-            .map(|provider| provider.token.clone())
+            .map(|provider| provider.registration.token.clone())
             .collect();
 
         for token in [
-            nest::core::InjectionToken::of::<CommandBus>(),
-            nest::core::InjectionToken::of::<QueryBus>(),
-            nest::core::InjectionToken::of::<EventBus>(),
-            nest::core::InjectionToken::of::<ExplorerService>(),
+            InjectionToken::of::<Mutex<CommandBus>>(),
+            InjectionToken::of::<Mutex<QueryBus>>(),
+            InjectionToken::of::<Mutex<EventBus>>(),
+            InjectionToken::of::<Mutex<ExplorerService>>(),
         ] {
             assert!(provider_tokens.contains(&token));
             assert!(metadata.exports.contains(&token));

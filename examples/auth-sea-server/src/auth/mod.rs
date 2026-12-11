@@ -6,47 +6,16 @@ pub mod guards;
 use axum::Router;
 use axum::routing::{get, patch, post};
 use jwt::{JwtModuleOptions, JwtService};
-use nest::common::decorators::Module;
-use nest::core::metadata::{InjectionToken, MetadataRegistry, ModuleId, ModuleMetadata};
 
 use crate::app_module::AppState;
 use crate::auth::auth_controller::AuthController;
-use crate::auth::auth_service::AuthService;
 
 pub struct AuthModule {
     pub jwt_service: JwtService,
 }
 
 impl AuthModule {
-    pub fn metadata() -> ModuleMetadata {
-        Module::new()
-            .with_import(ModuleId::of::<crate::user::UserModule>())
-            .with_provider(AuthService::provider())
-            .with_provider(guards::JwtAuthGuard::provider())
-            .with_provider(guards::RateLimitGuard::provider())
-            .with_controller(AuthController::controller())
-            .with_export(InjectionToken::of::<AuthService>())
-            .metadata_for(ModuleId::of::<Self>())
-    }
-
-    pub fn register_metadata(registry: &mut MetadataRegistry) {
-        registry.register_module(Self::metadata());
-        for route in AuthController::routes_metadata() {
-            registry.register_route(route);
-        }
-    }
-
     pub fn register(secret: String) -> Self {
-        let _jwt_module = jwt::JwtModule::register(JwtModuleOptions {
-            secret: Some(secret.clone().into()),
-            global: true,
-            ..Default::default()
-        });
-        let _passport_module = passport::PassportModule::register(passport::AuthModuleOptions {
-            defaultStrategy: Some(passport::AuthStrategyType::One("jwt".to_string())),
-            ..Default::default()
-        });
-
         Self {
             jwt_service: JwtService::new(JwtModuleOptions {
                 secret: Some(secret.into()),

@@ -1,7 +1,5 @@
 use axum::Json;
 use axum::http::{HeaderMap, StatusCode, header};
-use nest::common::decorators::Injectable;
-use nest::core::metadata::{InjectionToken, ProviderMetadata};
 use serde_json::Value;
 use throttler::ExecutionContext as ThrottleContext;
 
@@ -10,10 +8,6 @@ use crate::app_module::{AppState, http_error};
 pub struct JwtAuthGuard;
 
 impl JwtAuthGuard {
-    pub fn provider() -> ProviderMetadata {
-        Injectable::new().metadata_for(InjectionToken::of::<Self>())
-    }
-
     pub fn can_activate(
         state: &AppState,
         headers: &HeaderMap,
@@ -29,10 +23,6 @@ impl JwtAuthGuard {
 pub struct RateLimitGuard;
 
 impl RateLimitGuard {
-    pub fn provider() -> ProviderMetadata {
-        Injectable::new().metadata_for(InjectionToken::of::<Self>())
-    }
-
     pub fn can_activate(
         state: &AppState,
         class_name: &str,

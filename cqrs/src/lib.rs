@@ -63,18 +63,19 @@ pub use interfaces::{
 pub use interfaces::{
     CqrsModuleAsyncOptions, CqrsModuleEventIdProvider, CqrsModuleOptions, CqrsModuleOptionsFactory,
 };
-pub use nest::common::{
-    Injectable, InjectableMetadata, InjectableScope, NoopWarningLogger, OnApplicationBootstrap,
-    OnApplicationShutdown, OnModuleDestroy, OnModuleInit, TypeName, TypeToken, WarningLogger,
+pub use nest_core::common::interfaces::hooks::{
+    OnApplicationBootstrap, OnApplicationShutdown, OnModuleDestroy, OnModuleInit,
 };
-pub use nest::core::{
-    NestContextId, NestInMemoryModuleRef, NestInMemoryModulesContainer,
-    NestInMemoryRequestContextRegistry, NestInstanceWrapper, NestModuleId, NestModuleMetadata,
-    NestModuleRef, NestModulesContainer, NestModulesIntrospection, NestProviderDescriptor,
-    NestProviderScope, NestProviderToken, NestProviderWrapper, NestRequestContextRegistry,
+pub use nest_core::injector::instance_wrapper::{
+    InjectionToken as NestProviderToken, Scope as NestProviderScope,
 };
-pub use nest::testing::{
-    NestTestingModule, NestTestingModuleBuilderPlaceholder, NestTestingModulePlaceholder,
+pub use nest_core::interfaces::module_definition_interface::{
+    ModuleDefinition as NestModuleDefinition, ModuleMetadata as NestModuleMetadata,
+    NativeProvider as NestProviderDescriptor,
+};
+pub use nest_core::{
+    ContextId as NestContextId, ModuleRef as NestModuleRef,
+    ModulesContainer as NestModulesContainer,
 };
 pub use operators::{is_type, of_type, of_type_ref};
 pub use query_bus::QueryBus;
