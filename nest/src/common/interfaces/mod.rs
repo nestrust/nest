@@ -1,0 +1,47 @@
+//! Trait and metadata shapes for upstream `packages/common/interfaces`.
+
+pub mod abstract_interface;
+pub mod controllers;
+pub mod exceptions;
+pub mod external;
+pub mod features;
+pub mod global_prefix_options_interface;
+pub mod hooks;
+pub mod http;
+pub mod injectable_interface;
+pub mod microservices;
+pub mod middleware;
+pub mod modules;
+pub mod nest_application_context_interface;
+pub mod nest_application_context_options_interface;
+pub mod nest_application_interface;
+pub mod nest_application_options_interface;
+pub mod nest_microservice_interface;
+pub mod scope_options_interface;
+pub mod shutdown_hooks_options_interface;
+pub mod type_interface;
+pub mod version_options_interface;
+pub mod websockets;
+
+pub use abstract_interface::Abstract;
+pub use controllers::*;
+pub use exceptions::*;
+pub use external::*;
+pub use features::*;
+pub use global_prefix_options_interface::GlobalPrefixOptions;
+pub use hooks::*;
+pub use http::*;
+pub use injectable_interface::Provider;
+pub use microservices::*;
+pub use middleware::*;
+pub use modules::*;
+pub use nest_application_context_interface::{GetOrResolveOptions, NestApplicationContext};
+pub use nest_application_context_options_interface::NestApplicationContextOptions;
+pub use nest_application_interface::NestApplication;
+pub use nest_application_options_interface::NestApplicationOptions;
+pub use nest_microservice_interface::NestMicroservice;
+pub use scope_options_interface::{Scope, ScopeOptions};
+pub use shutdown_hooks_options_interface::ShutdownHooksOptions;
+pub use type_interface::Type;
+pub use version_options_interface::{VersionValue, VersioningOptions};
+pub use websockets::*;

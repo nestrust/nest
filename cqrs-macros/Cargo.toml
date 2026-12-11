@@ -1,0 +1,18 @@
+[package]
+name = "nestrs-cqrs-macros"
+version.workspace = true
+edition.workspace = true
+description = "Proc macros for nestrs-cqrs decorators."
+license.workspace = true
+exclude.workspace = true
+repository = "https://github.com/nestrust/nest"
+homepage = "https://github.com/nestrust/nest"
+documentation = "https://github.com/nestrust/nest/tree/main/cqrs-macros"
+
+[lib]
+proc-macro = true
+
+[dependencies]
+proc-macro2 = "1"
+quote = "1"
+syn = { version = "2", features = ["full"] }

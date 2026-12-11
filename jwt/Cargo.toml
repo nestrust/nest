@@ -1,0 +1,20 @@
+[package]
+name = "nestrs-jwt"
+version = "0.1.1"
+edition.workspace = true
+description = "Rust port of @nestjs/jwt backed by the jsonwebtoken crate."
+license.workspace = true
+exclude.workspace = true
+readme = "README.md"
+repository = "https://github.com/nestrust/nest"
+homepage = "https://github.com/nestrust/nest"
+documentation = "https://github.com/nestrust/nest/tree/main/jwt"
+
+[lib]
+name = "jwt"
+
+[dependencies]
+jsonwebtoken = "9"
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+thiserror = "2"

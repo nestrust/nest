@@ -1,0 +1,24 @@
+[package]
+name = "nestrs-axios"
+version.workspace = true
+edition.workspace = true
+description = "Rust port of @nestjs/axios backed by reqwest."
+license.workspace = true
+exclude.workspace = true
+readme = "README.md"
+repository = "https://github.com/nestrust/nest"
+homepage = "https://github.com/nestrust/nest"
+documentation = "https://github.com/nestrust/nest/tree/main/axios"
+
+[lib]
+name = "axios"
+
+[dependencies]
+bytes = "1"
+reqwest = { version = "0.12", default-features = false, features = ["cookies", "json", "multipart", "rustls-tls", "stream"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+thiserror = "2"
+tokio = { version = "1", features = ["sync", "time"] }
+url = "2"
+uuid = { version = "1", features = ["v4"] }

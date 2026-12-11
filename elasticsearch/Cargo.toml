@@ -1,0 +1,21 @@
+[package]
+name = "nestrs-elasticsearch"
+version = "0.1.1"
+edition.workspace = true
+description = "Rust port of @nestjs/elasticsearch backed by the official elasticsearch Rust client."
+license.workspace = true
+exclude.workspace = true
+readme = "README.md"
+repository = "https://github.com/nestrust/nest"
+homepage = "https://github.com/nestrust/nest"
+documentation = "https://github.com/nestrust/nest/tree/main/elasticsearch"
+
+[lib]
+name = "elasticsearch_nest"
+
+[dependencies]
+elasticsearch = { version = "9.1.0-alpha.1", default-features = false, features = ["rustls-tls"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+thiserror = "2"
+url = "2"

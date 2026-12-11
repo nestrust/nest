@@ -1,0 +1,15 @@
+[package]
+name = "nestrs-crud-macros"
+version.workspace = true
+edition.workspace = true
+description = "Decorator-style macros for nestrs-crud."
+license.workspace = true
+exclude.workspace = true
+
+[lib]
+proc-macro = true
+
+[dependencies]
+proc-macro2 = "1"
+quote = "1"
+syn = { version = "2", features = ["full", "extra-traits"] }

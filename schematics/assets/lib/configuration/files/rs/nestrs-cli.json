@@ -1,0 +1,5 @@
+{
+  "language": "rs",
+  "collection": "<%= collection %>",
+  "sourceRoot": "<%= sourceRoot %>"
+}

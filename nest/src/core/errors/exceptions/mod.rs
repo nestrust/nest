@@ -1,0 +1,37 @@
+//! Source: nestjs-upstream/packages/core/errors/exceptions/index.ts.
+
+pub mod circular_dependency_exception;
+pub mod invalid_class_exception;
+pub mod invalid_class_module_exception;
+pub mod invalid_class_scope_exception;
+pub mod invalid_exception_filter_exception;
+pub mod invalid_middleware_configuration_exception;
+pub mod invalid_middleware_exception;
+pub mod invalid_module_exception;
+pub mod runtime_exception;
+pub mod undefined_dependency_exception;
+pub mod undefined_forwardref_exception;
+pub mod undefined_module_exception;
+pub mod unknown_dependencies_exception;
+pub mod unknown_element_exception;
+pub mod unknown_export_exception;
+pub mod unknown_module_exception;
+pub mod unknown_request_mapping_exception;
+
+pub use circular_dependency_exception::CircularDependencyException;
+pub use invalid_class_exception::InvalidClassException;
+pub use invalid_class_module_exception::InvalidClassModuleException;
+pub use invalid_class_scope_exception::InvalidClassScopeException;
+pub use invalid_exception_filter_exception::InvalidExceptionFilterException;
+pub use invalid_middleware_configuration_exception::InvalidMiddlewareConfigurationException;
+pub use invalid_middleware_exception::InvalidMiddlewareException;
+pub use invalid_module_exception::InvalidModuleException;
+pub use runtime_exception::RuntimeException;
+pub use undefined_dependency_exception::UndefinedDependencyException;
+pub use undefined_forwardref_exception::UndefinedForwardRefException;
+pub use undefined_module_exception::UndefinedModuleException;
+pub use unknown_dependencies_exception::UnknownDependenciesException;
+pub use unknown_element_exception::UnknownElementException;
+pub use unknown_export_exception::UnknownExportException;
+pub use unknown_module_exception::UnknownModuleException;
+pub use unknown_request_mapping_exception::UnknownRequestMappingException;

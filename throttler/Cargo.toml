@@ -1,0 +1,21 @@
+[package]
+name = "nestrs-throttler"
+version = "0.1.1"
+edition.workspace = true
+description = "Rust port of @nestjs/throttler with Nest-style module, guard, metadata, and storage APIs."
+license.workspace = true
+exclude.workspace = true
+readme = "README.md"
+repository = "https://github.com/nestrust/nest"
+homepage = "https://github.com/nestrust/nest"
+documentation = "https://github.com/nestrust/nest/tree/main/throttler"
+
+[lib]
+name = "throttler"
+
+[dependencies]
+throttler-macros.workspace = true
+regex = "1"
+serde = { version = "1", features = ["derive"] }
+sha2 = "0.10"
+thiserror = "2"

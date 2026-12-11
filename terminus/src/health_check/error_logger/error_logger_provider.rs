@@ -1,0 +1,1 @@
+pub const ERROR_LOGGER: &str = "TERMINUS_ERROR_LOGGER";

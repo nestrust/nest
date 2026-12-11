@@ -1,0 +1,10 @@
+[package]
+name = "<%= name %>"
+version = "<%= version %>"
+edition = "2024"
+description = "<%= description %>"
+authors = ["<%= author %>"]
+
+[workspace]
+
+[dependencies]
