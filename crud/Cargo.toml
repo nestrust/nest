@@ -1,6 +1,6 @@
 [package]
 name = "nestrs-crud"
-version.workspace = true
+version = "0.2.0"
 edition.workspace = true
 description = "Rust port of @nestjsx/crud-style helpers with route, metadata, options, interceptor, and service parity."
 license.workspace = true

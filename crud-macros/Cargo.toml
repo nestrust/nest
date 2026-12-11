@@ -3,6 +3,7 @@ name = "nestrs-crud-macros"
 version.workspace = true
 edition.workspace = true
 description = "Decorator-style macros for nestrs-crud."
+repository = "https://github.com/nestrust/nest"
 license.workspace = true
 exclude.workspace = true
 
