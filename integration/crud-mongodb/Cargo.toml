@@ -1,0 +1,23 @@
+[package]
+name = "nestrs-crud-mongodb"
+version = "0.1.0"
+edition = "2024"
+description = "Nestrs CRUD request support for MongoDB collections"
+license = "MIT"
+exclude = ["target/", "target-*/", "*-upstream/", "**/target/", "**/target-*/"]
+repository = "https://github.com/nestrust/nestrs-nest"
+
+[lib]
+name = "crud_mongodb"
+
+[dependencies]
+crud = { path = "../crud", package = "nestrs-crud", version = "0.2.0" }
+crud-request = { path = "../crud-request", package = "nestrs-crud-request", version = "0.2.0" }
+futures-util = "0.3"
+mongodb = "3.6"
+regex = "1"
+serde_json = "1"
+thiserror = "2"
+
+[dev-dependencies]
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }

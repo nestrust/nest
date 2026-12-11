@@ -1,19 +1,10 @@
-# Nestrs
+# Nestrust framework
 
-Rust workspace for the NestJS port and its ecosystem crates. The root workspace
-contains ecosystem crates and the CRUD backends. The NestJS 12.6.3 workspace
-is pinned at `nest-rust-core/` as a Git submodule.
+Rust port of the NestJS v12.6.3 framework. Framework crates live under packages/.
 
-```sh
-git clone --recurse-submodules git@github.com:nestrust/nest.git
-cd nest
-cargo check --locked --workspace
-cargo check --locked --workspace --manifest-path nest-rust-core/Cargo.toml
-```
+The sibling nestrs-* directories contain independently versioned ecosystem and macro repositories.
+Local Cargo path dependencies refer to those sibling repositories and retain registry versions.
 
-Run `git submodule update --init --recursive` in an existing checkout. The
-12.6.3 workspace uses sibling path dependencies from the root workspace.
-
-- [Core and examples](nest-rust-core/README.md)
-- [CRUD and the SeaORM and MongoDB backends](crud/README.md)
-- [Cargo release guide](docs/RELEASE.md)
+integration/ contains the existing CRUD, DTO and Core integration crates.
+sample/ contains runnable example sources. tools/ and reports/ contain the upstream audit sources and records.
+The procedural macro crate is in the sibling nestrs-nest-macros repository.

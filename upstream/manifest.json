@@ -1,0 +1,1282 @@
+[
+  {
+    "path": "packages/core/adapters/http-adapter.ts",
+    "sha256": "99b1b8b940247c7054df2e95a298756107eb8ec4c078cd0d81f87d5c5a84f14f"
+  },
+  {
+    "path": "packages/core/adapters/index.ts",
+    "sha256": "1c51e74dc17ef0653c461e11ffaa8e49db83997e80096b0d178661b24c6742c9"
+  },
+  {
+    "path": "packages/core/application-config.ts",
+    "sha256": "2bac4bf88acadb34fc0b3fe630e2b79a12fcdd48123919e3f4dd33882d4b8407"
+  },
+  {
+    "path": "packages/core/constants.ts",
+    "sha256": "db688f14c256e1640919e792b5cc2606ff9239b56b73c1a552e5de46b78cd832"
+  },
+  {
+    "path": "packages/core/discovery/discoverable-meta-host-collection.ts",
+    "sha256": "33347ccb70d1717d53461997d5f86334723f9493ae50d2635cff7af49cdfd7cb"
+  },
+  {
+    "path": "packages/core/discovery/discovery-module.ts",
+    "sha256": "448e555d48bca4ca13b182b1001e14147396b1db6898e8d7d8572383599c89bf"
+  },
+  {
+    "path": "packages/core/discovery/discovery-service.ts",
+    "sha256": "a291f2822239b994a5965b6963df9bbb0b3eaa6070716b4144ad0c777d8355ec"
+  },
+  {
+    "path": "packages/core/discovery/index.ts",
+    "sha256": "063ad9afba5969ece9ff4fe6f8a73b624b438f04ce306f350fb348a8c9b64ae7"
+  },
+  {
+    "path": "packages/core/errors/exception-handler.ts",
+    "sha256": "0cdcb71fca213231f5eff75ab851490eea04bc536aa28d589e2e2662aec2ed95"
+  },
+  {
+    "path": "packages/core/errors/exceptions-zone.ts",
+    "sha256": "8b5a1677fdf7a0d2a88e02c2e70bb28b445061ae3fef40386d120f9ca64d584a"
+  },
+  {
+    "path": "packages/core/errors/exceptions/circular-dependency.exception.ts",
+    "sha256": "3727cdbc3b339d45281b014554ab5f10fb1f3cc0bad05f5cad455966107c187b"
+  },
+  {
+    "path": "packages/core/errors/exceptions/index.ts",
+    "sha256": "30ef73cf05693831d5e6f2fbcd59f97a0f9c60b96f7b0a7ed1618b5a3d762300"
+  },
+  {
+    "path": "packages/core/errors/exceptions/invalid-class-module.exception.ts",
+    "sha256": "b1c48c0783592374819bb9bb86919750c397d23e42daac5d1434c0da093ce6a8"
+  },
+  {
+    "path": "packages/core/errors/exceptions/invalid-class-scope.exception.ts",
+    "sha256": "ea6b34802f1e2a84b2772cbcfda47e9642fae25f3f6983da02d41e1e6f5f6cc9"
+  },
+  {
+    "path": "packages/core/errors/exceptions/invalid-class.exception.ts",
+    "sha256": "93148edff6b1e6f30278ad7ad123ca32a0e128be0f126b476b48517c944f2656"
+  },
+  {
+    "path": "packages/core/errors/exceptions/invalid-enhancer.exception.ts",
+    "sha256": "8f212007980282e1f55223b40ae3faf11a51f06de94c16fbe9514e58bb40518e"
+  },
+  {
+    "path": "packages/core/errors/exceptions/invalid-exception-filter.exception.ts",
+    "sha256": "8592033ed1f99f95ab24b0b8dafdcf1259a797ad723273f47c4aea3cdd98d367"
+  },
+  {
+    "path": "packages/core/errors/exceptions/invalid-middleware-configuration.exception.ts",
+    "sha256": "40a3921fe72ceb903c85378c1e3c2eb346d7801f01e6d4d4748bd6d31b7d9c37"
+  },
+  {
+    "path": "packages/core/errors/exceptions/invalid-middleware.exception.ts",
+    "sha256": "b227c1ec0fde87f7b4869b21ea09eaed77ed2543325752f0bc7583c3b111ffc3"
+  },
+  {
+    "path": "packages/core/errors/exceptions/invalid-module.exception.ts",
+    "sha256": "1119d8af7c9206696364073d461035e06989ec73c9489c6d1befeb5ff76db4b6"
+  },
+  {
+    "path": "packages/core/errors/exceptions/invalid-provider.exception.ts",
+    "sha256": "8149af9bf46c5cd909025a36bfa9b3261d1b017efb977915b70e508758bdbcab"
+  },
+  {
+    "path": "packages/core/errors/exceptions/request-scoped-create.exception.ts",
+    "sha256": "b16e6e1e55620c2a292aa48f5c6361e4dab71d88100615bcd812cbff1d831367"
+  },
+  {
+    "path": "packages/core/errors/exceptions/request-scoped-global-enhancer.exception.ts",
+    "sha256": "83bc939467271a2352034c691f88840dce974fc8d853769e9ddd745c3c3170fc"
+  },
+  {
+    "path": "packages/core/errors/exceptions/route-conflict.exception.ts",
+    "sha256": "7b437739167c399b875f21fbd53c07fd207b0653acf45d6e72b15a3959179437"
+  },
+  {
+    "path": "packages/core/errors/exceptions/runtime.exception.ts",
+    "sha256": "c5bdae0684d2262ecb35b3a1b65a93de5b1db8f69e86723f97820b3a40f3ac59"
+  },
+  {
+    "path": "packages/core/errors/exceptions/undefined-dependency.exception.ts",
+    "sha256": "ed1a99bc8fe8c31d75dbf80730c8e492c1c3224471fb3586769d62471670d151"
+  },
+  {
+    "path": "packages/core/errors/exceptions/undefined-forwardref.exception.ts",
+    "sha256": "a85a9a5e350fdc7f47165824f10a2f72e2e314105671ef8d79ef2f1b61d71446"
+  },
+  {
+    "path": "packages/core/errors/exceptions/undefined-module-entry.exception.ts",
+    "sha256": "512db0bb957e7fe864964f2ea897ab01c00f753cd84a49512262346e62c08ef6"
+  },
+  {
+    "path": "packages/core/errors/exceptions/undefined-module.exception.ts",
+    "sha256": "78bb3143748c658129763cef9d5e5fcdf92e94b8811ddbc56545de2d0ce921d8"
+  },
+  {
+    "path": "packages/core/errors/exceptions/uninstantiated-global-enhancer.exception.ts",
+    "sha256": "6e27a1f861a7f1c29abddeee5496512af6c74ac918ff7b55ebc519b5b68d2ecf"
+  },
+  {
+    "path": "packages/core/errors/exceptions/unknown-dependencies.exception.ts",
+    "sha256": "d80925240786d8816ff0fdae514f1583c447bc0ad6e56250e56a3a53d9039f34"
+  },
+  {
+    "path": "packages/core/errors/exceptions/unknown-element.exception.ts",
+    "sha256": "bc6c9efce9aa6795dc6983253412e97575979c64d219cf56689064ce45539c2c"
+  },
+  {
+    "path": "packages/core/errors/exceptions/unknown-export.exception.ts",
+    "sha256": "923039ed0ccb8759b2c4ecd92ee7ad7e72390821938fb4c8edc7835e07b4a95e"
+  },
+  {
+    "path": "packages/core/errors/exceptions/unknown-module.exception.ts",
+    "sha256": "f2c8829e000d74be3d8b6f92c87978ea62973da90ffd411f51fbb85dca8e9310"
+  },
+  {
+    "path": "packages/core/errors/exceptions/unknown-request-mapping.exception.ts",
+    "sha256": "2c5bad5032468439e34f08d441065632c69d1912f64a6be23f23bcfcf5a71220"
+  },
+  {
+    "path": "packages/core/errors/messages.ts",
+    "sha256": "c823738527816046d1e1c5d586372060d9b6fc92c02cff9dd62780a6a3fe542e"
+  },
+  {
+    "path": "packages/core/exceptions/base-exception-filter-context.ts",
+    "sha256": "3e8fb8f37b040618510be6a5b031f644c9f263d3c222092179eaa0aa9b5ae9f3"
+  },
+  {
+    "path": "packages/core/exceptions/base-exception-filter.ts",
+    "sha256": "b9e99292b0de30ee07046445cffaa76a560001e7968bf164d920a15cf6bfc491"
+  },
+  {
+    "path": "packages/core/exceptions/exceptions-handler.ts",
+    "sha256": "2086da14608d748a15557c2849f53245abac394c9a2a2defbfa1573831272aa9"
+  },
+  {
+    "path": "packages/core/exceptions/external-exception-filter-context.ts",
+    "sha256": "79927a55b0b01121aaf1bbf88564166a01ffca965132aed195aadb10d6706afe"
+  },
+  {
+    "path": "packages/core/exceptions/external-exception-filter.ts",
+    "sha256": "323d312034857abed264cb2f8aee9e2cc50bf743a3dd23bde2fd0955b9d41156"
+  },
+  {
+    "path": "packages/core/exceptions/external-exceptions-handler.ts",
+    "sha256": "50df11fadd8f17c99b347c44f643f7a125b5b54d917600b1c1a3414005e47ce8"
+  },
+  {
+    "path": "packages/core/exceptions/index.ts",
+    "sha256": "d59d1968c05b11196fc2bf761c2351101052c13656789fdaa09123bdf9ec9c7b"
+  },
+  {
+    "path": "packages/core/guards/constants.ts",
+    "sha256": "74476b83143f3eb84b00bfaa5dfc89e58f099287c7ffe64e8db3cc11d2713d6f"
+  },
+  {
+    "path": "packages/core/guards/guards-consumer.ts",
+    "sha256": "c2bdce5c3f95c2359137c3d548a5a5fdc4123263e25aab5318b0c6cb704a5a08"
+  },
+  {
+    "path": "packages/core/guards/guards-context-creator.ts",
+    "sha256": "e2164dc55045654f43ecaf59fbe7ebf4df80a9b2a59cfc51200763f3cfb97965"
+  },
+  {
+    "path": "packages/core/guards/index.ts",
+    "sha256": "e2e0bada9329a6c7f5438feaf8bc1d37dda8403365db138c0cbdbbed01928ee4"
+  },
+  {
+    "path": "packages/core/helpers/assert-enhancer.ts",
+    "sha256": "8d57de8277c394c515e626c8f8c1b4f8f5331817c6ca34ee98b871a400581d4a"
+  },
+  {
+    "path": "packages/core/helpers/barrier.ts",
+    "sha256": "80c13d66a20160a72a67a85371a4c80b5860ffe3b82b25674e6dde16fac3cbb5"
+  },
+  {
+    "path": "packages/core/helpers/class-ref-registry.ts",
+    "sha256": "5a90b2d0c058a226516f786899cafc24257d46ad3ca28cfcd2823762986b3c57"
+  },
+  {
+    "path": "packages/core/helpers/context-creator.ts",
+    "sha256": "957645f82903a949a4db429a6ecc4fc37137539a0e0f5aa27403ba515e847bf2"
+  },
+  {
+    "path": "packages/core/helpers/context-id-factory.ts",
+    "sha256": "4f5ec31086dfd4e210c75735ec68cb6dbc4df77714e9a6714156ccd928c79576"
+  },
+  {
+    "path": "packages/core/helpers/context-utils.ts",
+    "sha256": "057dd7f9e123f1241dfaf70382c4034dc6277c9bae0f5a8a0b34bb05e55d0c86"
+  },
+  {
+    "path": "packages/core/helpers/cookies/cookie-signer.ts",
+    "sha256": "89cd6fce1e7d7f903a085559424dbd3ed0eb201bf52a93adf67ec064e6ebc271"
+  },
+  {
+    "path": "packages/core/helpers/cookies/parse-cookie-header.ts",
+    "sha256": "727ccdef2878a7e5124e166311badfda33b6f6c7ee8e28339af040452965726e"
+  },
+  {
+    "path": "packages/core/helpers/cookies/request-cookies.ts",
+    "sha256": "b1b3a0c8529a300f0dffad69613cf097e177c62ae2de7c811e908beb1cde8cd7"
+  },
+  {
+    "path": "packages/core/helpers/cookies/serialize-cookie.ts",
+    "sha256": "d138fd439f3a5b3ffe4462a622f8f0bdb8f876cf1bc5e2222be1cc07ebb466e2"
+  },
+  {
+    "path": "packages/core/helpers/destroy-unsent-body.ts",
+    "sha256": "1a37dda04ead0d44ec49ccec4600786d665b739b39b00a18182ea7d74c8c2feb"
+  },
+  {
+    "path": "packages/core/helpers/execution-context-host.ts",
+    "sha256": "aba100438d2d2b3d7a4b969e64543cac9151a7b5d318f3441508036d489e78d2"
+  },
+  {
+    "path": "packages/core/helpers/external-context-creator.ts",
+    "sha256": "8990645f28858f36863f54c862d25c47694d21ecd214d39fa00e327551eed45c"
+  },
+  {
+    "path": "packages/core/helpers/external-proxy.ts",
+    "sha256": "4b59e9f7e20d53096d1a2cfb5c54a621c5f47e8ee1d21e5d1bc3ca286be7067f"
+  },
+  {
+    "path": "packages/core/helpers/get-class-scope.ts",
+    "sha256": "1bfae13ee86e9740c440b67c9706a891178f2fd0969796dcec3986cbcabacd46"
+  },
+  {
+    "path": "packages/core/helpers/handler-metadata-storage.ts",
+    "sha256": "05392386c5dbe22df601b64e009d5c5544e036abcc83317c27ea64553d858456"
+  },
+  {
+    "path": "packages/core/helpers/http-adapter-host.ts",
+    "sha256": "4234f1dc57134c31fab00137aa4807cd13a967af507fdfa9ef514f9268f7834e"
+  },
+  {
+    "path": "packages/core/helpers/index.ts",
+    "sha256": "e46b2b2723e7407836ca8f92ac84c6ad7b49b9cdc4d6b33eaebfc939896c24ca"
+  },
+  {
+    "path": "packages/core/helpers/interfaces/external-handler-metadata.interface.ts",
+    "sha256": "cba6b06f4f36609456de3caea9b1ef489a5b1c1762c35279704e19a292682675"
+  },
+  {
+    "path": "packages/core/helpers/interfaces/index.ts",
+    "sha256": "99768d0a36bbf24c59b659a87fa1cd936a482d9d7e4b9d21dfc6b24e03b4fb51"
+  },
+  {
+    "path": "packages/core/helpers/interfaces/params-metadata.interface.ts",
+    "sha256": "e064bceb97867b05c95a8a103b11f42b75390cdfa879145e86cea76c76e45932"
+  },
+  {
+    "path": "packages/core/helpers/is-durable.ts",
+    "sha256": "e4cfdf287b9af96b42b8c52ffb5338ca8ab2bd8bb0b04f3499b809ed8de799d2"
+  },
+  {
+    "path": "packages/core/helpers/load-adapter.ts",
+    "sha256": "53ed7ab25d6bd05628b7f8109c37d0bb8832a76d3cab3ea662eca57124333908"
+  },
+  {
+    "path": "packages/core/helpers/messages.ts",
+    "sha256": "26c5764c7d342f73b18ab5ecc4fe29e06decc97c08336bd4c6f9be30d45677ac"
+  },
+  {
+    "path": "packages/core/helpers/optional-require.ts",
+    "sha256": "1968384dec9c4e9f88ec2d3fe78051550bda3414b52ceabdf7cb518429d5cc8b"
+  },
+  {
+    "path": "packages/core/helpers/rethrow.ts",
+    "sha256": "2f47e968a77a950c8a3276079ef88984090630000b44a49ad892280f9b86e05c"
+  },
+  {
+    "path": "packages/core/helpers/router-method-factory.ts",
+    "sha256": "38a3bf25569f02d2fa24be709856eac7b9cd57aaa43e5fe3bf3dc758f2907e27"
+  },
+  {
+    "path": "packages/core/helpers/safe-instance-decorator.ts",
+    "sha256": "3d64f5aad08615cd46e790f486516b86b833a54ddc89bedbae18362a354f3b83"
+  },
+  {
+    "path": "packages/core/helpers/without-stack-trace.ts",
+    "sha256": "452ba38b0782083570a7ad22f5f2912f848feffb16fa0ed633e72257ec9b6012"
+  },
+  {
+    "path": "packages/core/hooks/before-app-shutdown.hook.ts",
+    "sha256": "3cd08266118114993c2bb3c5967c05a7231f549409e74c92c72847b231349020"
+  },
+  {
+    "path": "packages/core/hooks/index.ts",
+    "sha256": "28172c6d08a30742e108d4123cd0669682e849e373145b50c9d565caa4b55085"
+  },
+  {
+    "path": "packages/core/hooks/on-app-bootstrap.hook.ts",
+    "sha256": "1a79f4a69822cea0da7e8b74191aad746dfe34c1d45ff06f3d164cb357f05bc8"
+  },
+  {
+    "path": "packages/core/hooks/on-app-shutdown.hook.ts",
+    "sha256": "be2409f97fec889abfd770f43ca68c5b5cd27dc95edb38e666d17842ea442812"
+  },
+  {
+    "path": "packages/core/hooks/on-module-destroy.hook.ts",
+    "sha256": "7068bde561c078fdb0ac7037972f397372f3cc6fd47f0cd1a3e3b9e338d076a6"
+  },
+  {
+    "path": "packages/core/hooks/on-module-init.hook.ts",
+    "sha256": "f468a31e21e1226eea5e6949cee8abdd9ab0c5cbc5de2d8548415b1a335ff29e"
+  },
+  {
+    "path": "packages/core/hooks/utils/get-instances-grouped-by-hierarchy-level.ts",
+    "sha256": "97673f43eb3d04aa5f48a00d64f8d7499a3634814791577755c97a329d823cf1"
+  },
+  {
+    "path": "packages/core/hooks/utils/get-sorted-hierarchy-levels.ts",
+    "sha256": "e67aa8d0a1d22c8de4e9b118a3df0f8b700fb80a9e67c2ce65a161d726f1003a"
+  },
+  {
+    "path": "packages/core/index.ts",
+    "sha256": "f8d9b2ec3804fac98ee52eacdc3bc4f3d1501cc021c2261e0e1d76c5b65141f2"
+  },
+  {
+    "path": "packages/core/injector/abstract-instance-resolver.ts",
+    "sha256": "6620b83a6abf9665652bb9c5661f7b6b140b794a398bbf538d213b737e8c3c47"
+  },
+  {
+    "path": "packages/core/injector/compiler.ts",
+    "sha256": "e5e25f36e1c933f83de6fb0abc7f1c2159f81b92e1592135c488180135985b06"
+  },
+  {
+    "path": "packages/core/injector/constants.ts",
+    "sha256": "c602e4610094913afb2ec9f9f402c319c65afed3976b04b7426f91eebeae67a0"
+  },
+  {
+    "path": "packages/core/injector/container.ts",
+    "sha256": "e89a2a66760f42ec249808889ce7d1ad24f14d6963a9e4a0ebc145bce9be7eae"
+  },
+  {
+    "path": "packages/core/injector/helpers/is-debug-mode.util.ts",
+    "sha256": "7dc7bf503a784a44694ad739433eaf5118c772081fe2f2ff1432a6c30a406272"
+  },
+  {
+    "path": "packages/core/injector/helpers/provider-classifier.ts",
+    "sha256": "4b78e6b1005343cc407f82dae54b542680a35a78608bd381cd25bfa5b9857c3e"
+  },
+  {
+    "path": "packages/core/injector/helpers/silent-logger.ts",
+    "sha256": "bc5c4c7dedaca1e102ec5f0dcee09ec4f1cf4c1f0c7fc836bf1cbd716a3124b3"
+  },
+  {
+    "path": "packages/core/injector/index.ts",
+    "sha256": "5a2883834fce388ee57236f00ce3ba4f2bea08053fabfb46ba30f3564737221d"
+  },
+  {
+    "path": "packages/core/injector/injector.ts",
+    "sha256": "5785db244003d6728065bb5dafedea3e9ba46490f5dfb0f73c0a70179c6d8900"
+  },
+  {
+    "path": "packages/core/injector/inquirer/index.ts",
+    "sha256": "cec21027e76c58b0ee626e56ae74440e7d447c649878941c9b4253c7b7e5c700"
+  },
+  {
+    "path": "packages/core/injector/inquirer/inquirer-constants.ts",
+    "sha256": "179d94157611557013dcc3cc6beed743ca149383aa5ccedb123a87de47c54ac9"
+  },
+  {
+    "path": "packages/core/injector/inquirer/inquirer-providers.ts",
+    "sha256": "a264d7c99620fab0f83d1a698b2af227cc366dbddedd299af6f803ef241e94f0"
+  },
+  {
+    "path": "packages/core/injector/instance-links-host.ts",
+    "sha256": "67cd461708692627d4d1980395d1ba568e0db721f251ca897aa2a58652a34901"
+  },
+  {
+    "path": "packages/core/injector/instance-loader.ts",
+    "sha256": "8afe894d67ef2cd7ac886c968cf9b9879d894daa6cc40f45ffb8a11017da09e6"
+  },
+  {
+    "path": "packages/core/injector/instance-wrapper.ts",
+    "sha256": "6383130638071e64dbf59925c6407dba35202699bdaca1d47618df17a8bc700d"
+  },
+  {
+    "path": "packages/core/injector/internal-core-module/index.ts",
+    "sha256": "3287c43b4def797712913f433771bee677d7bac8d9bcc481c1153d26d5a0fda3"
+  },
+  {
+    "path": "packages/core/injector/internal-core-module/internal-core-module-factory.ts",
+    "sha256": "97919ae29acba8db9f47c4c04adddcc83bec43827aa48d7b3532a201440a3f87"
+  },
+  {
+    "path": "packages/core/injector/internal-core-module/internal-core-module.ts",
+    "sha256": "13f36e94b2ea7151ea3fa6dff3bd4142ae03efff1b939bb52a9acec26cd8d810"
+  },
+  {
+    "path": "packages/core/injector/internal-providers-storage.ts",
+    "sha256": "70a2b41ec8b611f9ea600352f2ca72ef1e1e034eea6b50a6202b42e13c52e506"
+  },
+  {
+    "path": "packages/core/injector/lazy-module-loader/lazy-module-loader-options.interface.ts",
+    "sha256": "56e4f49cb80e74ac9270a8353b8aea899eddce59ece2c1fe679c0a83e8d41247"
+  },
+  {
+    "path": "packages/core/injector/lazy-module-loader/lazy-module-loader.ts",
+    "sha256": "a5e705505096a6bf293e1e565da1551f29d9cd3f2488622e982183331c865c31"
+  },
+  {
+    "path": "packages/core/injector/module-ref.ts",
+    "sha256": "9fc01287e5d81d45b0b9b2c805a10e7183e28fa4d16772923d91e3c8b6c9ef7e"
+  },
+  {
+    "path": "packages/core/injector/module.ts",
+    "sha256": "33cfef67758d5cd946e388a9f8ecb0c7a07ee4642cb92f9df35320b0c426f444"
+  },
+  {
+    "path": "packages/core/injector/modules-container.ts",
+    "sha256": "1e805e349b7f3e940179abaaf78e1317d2741c3eaa043cbf84eb9d87ad0ba570"
+  },
+  {
+    "path": "packages/core/injector/opaque-key-factory/by-reference-module-opaque-key-factory.ts",
+    "sha256": "17c8167cd98f88037767a8eb2018514073aa401e98b6e49dd1f2867f9294ffd9"
+  },
+  {
+    "path": "packages/core/injector/opaque-key-factory/deep-hashed-module-opaque-key-factory.ts",
+    "sha256": "8300133be1b489143307a0e478c9d171e66c532b918fab5d72af6c3333dcbada"
+  },
+  {
+    "path": "packages/core/injector/opaque-key-factory/interfaces/module-opaque-key-factory.interface.ts",
+    "sha256": "5fb91e2572fa577d10f399720eb97bd965e9b8ec4cea0ae2344e916dd865ad6f"
+  },
+  {
+    "path": "packages/core/injector/settlement-signal.ts",
+    "sha256": "976813f1cb0d3e5476cac3014c327bb9005dd27afd700c9aec703f59b89e631c"
+  },
+  {
+    "path": "packages/core/injector/topology-tree/topology-tree.ts",
+    "sha256": "5159d3e269fb42f00cda6f895d6300a74ae4f1382bfa76d3c7d86914c7daa0c0"
+  },
+  {
+    "path": "packages/core/inspector/deterministic-uuid-registry.ts",
+    "sha256": "22c04f6877da2a71e81050098ae99ebfa0ef661ab6359b2f76646420e77fdfd3"
+  },
+  {
+    "path": "packages/core/inspector/graph-inspector.ts",
+    "sha256": "c71a61d8dca47ca889fbeef62dc739a1cfb367da3eb4a46754f2fe1ee7c41062"
+  },
+  {
+    "path": "packages/core/inspector/index.ts",
+    "sha256": "5f8c5319e728fbe5c14734d7fcdbea74a241a04061352288b6b05700c6a6ee1d"
+  },
+  {
+    "path": "packages/core/inspector/initialize-on-preview.allowlist.ts",
+    "sha256": "d3d0551ac74e823e73049dc2ae6f284a6a0dcce0f278bff3536a0e341956ca32"
+  },
+  {
+    "path": "packages/core/inspector/interfaces/edge.interface.ts",
+    "sha256": "2e157cecad9667149c2fd780819d852ab8a3bed7c9114a3c36ee81ccd4d92fae"
+  },
+  {
+    "path": "packages/core/inspector/interfaces/enhancer-metadata-cache-entry.interface.ts",
+    "sha256": "3f30ea95da7cc312ce522e3f4058f037ed265b001ad1e5181efe5200e99877a7"
+  },
+  {
+    "path": "packages/core/inspector/interfaces/entrypoint.interface.ts",
+    "sha256": "27f563cef5c35a1f9bbe2ebb2b06260c3507332a749b56312b8085c869334424"
+  },
+  {
+    "path": "packages/core/inspector/interfaces/extras.interface.ts",
+    "sha256": "d9443071877f0badaff69303b320845f1218ce460e8d82e0e4cdd6b7d3a1e2ef"
+  },
+  {
+    "path": "packages/core/inspector/interfaces/node.interface.ts",
+    "sha256": "3b466a4173c1f9cdb5c61a8b305b51b57f63b8a44675b3099661c98c2bb93882"
+  },
+  {
+    "path": "packages/core/inspector/interfaces/serialized-graph-json.interface.ts",
+    "sha256": "37d3caece571ce1de0050a5c0e677af20d6608fd2e27bbf4e9917bd12ff88600"
+  },
+  {
+    "path": "packages/core/inspector/interfaces/serialized-graph-metadata.interface.ts",
+    "sha256": "f98095729fd65e09d6b439a294a80a3391798ffb3420f81f80958a0d0ad8fecc"
+  },
+  {
+    "path": "packages/core/inspector/noop-graph-inspector.ts",
+    "sha256": "a83bf0871f854a281e806351035705906d751788a3c8f5180c47e2d9c423ddbf"
+  },
+  {
+    "path": "packages/core/inspector/partial-graph.host.ts",
+    "sha256": "e308488d35ac0eaecf46a416c6ce829e2939057882b05e845910a5102b9d41a5"
+  },
+  {
+    "path": "packages/core/inspector/serialized-graph.ts",
+    "sha256": "55d403cbccbeeb056eec695b2ac2cda5cd12e25872478d61dd2d01906642cf74"
+  },
+  {
+    "path": "packages/core/inspector/uuid-factory.ts",
+    "sha256": "68a2254c971517d319c7aa4afe8f6aded792fcb6e60e1faac2dbf58bfe113be5"
+  },
+  {
+    "path": "packages/core/interceptors/index.ts",
+    "sha256": "e14e6234b127e2513fe876e093d7fcd2ea758893e4862e2af723e80e315820ba"
+  },
+  {
+    "path": "packages/core/interceptors/interceptors-consumer.ts",
+    "sha256": "f03c6355193a5b3432eaa37915c0536016bc140c764c43e35d3a135a163616c6"
+  },
+  {
+    "path": "packages/core/interceptors/interceptors-context-creator.ts",
+    "sha256": "e35b547c8c97b73e2ecdb03fbd5c586672db371c0f9040326f2a91fcff4a5295"
+  },
+  {
+    "path": "packages/core/interfaces/index.ts",
+    "sha256": "03f7b07bdc4aa56cc934cc45e68f49bf12966fa9a947b67216d6630eec5dedcc"
+  },
+  {
+    "path": "packages/core/interfaces/module-definition.interface.ts",
+    "sha256": "6a4d4bf4bebbdf47d782589e275b1dfdde9d69d8830269d1556ab772ecd051bb"
+  },
+  {
+    "path": "packages/core/interfaces/module-override.interface.ts",
+    "sha256": "05f036946ffe9566b8774014f0cde1a95e06e1f360433b897524e6611b66e405"
+  },
+  {
+    "path": "packages/core/internal.ts",
+    "sha256": "ea1ff29ffffeb53d5b61b00f50a7c2193ba9d3f974c34413dbc2915040a9239d"
+  },
+  {
+    "path": "packages/core/metadata-scanner.ts",
+    "sha256": "6cac962e08ae0398c070748b9a71d6da57e5a363c1f871572efa197220e315e6"
+  },
+  {
+    "path": "packages/core/middleware/builder.ts",
+    "sha256": "92475b17a7d5d14195d87dec57de79243fdf529879c88121a878ff9b1d7b7590"
+  },
+  {
+    "path": "packages/core/middleware/container.ts",
+    "sha256": "6ecf1e635258fa25d18e7220800f1e65549d4478b1f06a0ca534aff39a492f6f"
+  },
+  {
+    "path": "packages/core/middleware/index.ts",
+    "sha256": "938db803f7593f8a7447b016d5a163ab6b23db6d6f8d67aba8824739039fb0be"
+  },
+  {
+    "path": "packages/core/middleware/middleware-module.ts",
+    "sha256": "9f37b82cb419679fe2a343784620a0337d123a6c0810b64f22273e6296a0806e"
+  },
+  {
+    "path": "packages/core/middleware/resolver.ts",
+    "sha256": "5437d48652267d40b0bf1a15a1bb4355b1e5e0ab8f1e9c9ff6c97d674918f8fe"
+  },
+  {
+    "path": "packages/core/middleware/route-info-path-extractor.ts",
+    "sha256": "d29a1dd1ad8cd22b751db16a59de6966d5ff1da5bcbf50155c6a648bea85bcc9"
+  },
+  {
+    "path": "packages/core/middleware/routes-mapper.ts",
+    "sha256": "88a0b931c8c6231c49fad04430413543bbe213c537ee5267cefad1131c124b33"
+  },
+  {
+    "path": "packages/core/middleware/utils.ts",
+    "sha256": "ddf14cab55a2abfead86b92ee5fc2a34a65d9df747e14ec0f398d4f00e68a4f7"
+  },
+  {
+    "path": "packages/core/nest-application-context.ts",
+    "sha256": "4d2beffc8d5ce1983c73718c493d6ffbd2d793f2cac5132a6734cc8fe4414291"
+  },
+  {
+    "path": "packages/core/nest-application.ts",
+    "sha256": "55d74917855539e952cdce3fc920f270f810cfcf2702d20db50c3131c6034596"
+  },
+  {
+    "path": "packages/core/nest-factory.ts",
+    "sha256": "d6a072893ce8b8ecb9b4347673d321e92c497ef4bb3db026c9b98784124c057c"
+  },
+  {
+    "path": "packages/core/pipes/index.ts",
+    "sha256": "d6eeabf8c6d738eca697fa6369a93b899ff88ce689bbc212a0aa777780dd81b7"
+  },
+  {
+    "path": "packages/core/pipes/params-token-factory.ts",
+    "sha256": "c7eb90171ebb6606b184b75e0a0c2e713a4a858bc6bde04fd0b165d1d4afca1a"
+  },
+  {
+    "path": "packages/core/pipes/pipes-consumer.ts",
+    "sha256": "260f751066f36e2e22b71ef57b859df0c8aae5f806170d5978fb2cb8f3b2214e"
+  },
+  {
+    "path": "packages/core/pipes/pipes-context-creator.ts",
+    "sha256": "cfd403f1a53c537a0b88b8945ca49f960f7e9a5a28bd35a49af09abc27fbc6bd"
+  },
+  {
+    "path": "packages/core/repl/assign-to-object.util.ts",
+    "sha256": "7999092b0c4b341903f0b8902ea81a4fa09bee9459f09dda3319d8cf66da5663"
+  },
+  {
+    "path": "packages/core/repl/constants.ts",
+    "sha256": "6a4850fb46c0730c6846947374ed026381f07cf7ae49d91f2c3f1c39df593a07"
+  },
+  {
+    "path": "packages/core/repl/index.ts",
+    "sha256": "74bdd237d72b876897b6ae4ce3f71ddef09e2ceec715e6968c778590fcf08d17"
+  },
+  {
+    "path": "packages/core/repl/native-functions/debug-repl-fn.ts",
+    "sha256": "07fc26e51a711f3a6bd15ff780b099684987e833fedb31ecf8fca0e2c26d2bdf"
+  },
+  {
+    "path": "packages/core/repl/native-functions/get-repl-fn.ts",
+    "sha256": "48e9e98574b4f7e5483b993fc5eacf760431623ae8fad961873ed0902b19e45f"
+  },
+  {
+    "path": "packages/core/repl/native-functions/help-repl-fn.ts",
+    "sha256": "7a7f6640bbe3bdf800a809d25438da066f40fc221f6d46fcc7fb1db03fb82a42"
+  },
+  {
+    "path": "packages/core/repl/native-functions/index.ts",
+    "sha256": "675c465a0072e4ee9422a2a0fc27d60d89303632e5768e9acb994e385cbc667a"
+  },
+  {
+    "path": "packages/core/repl/native-functions/methods-repl-fn.ts",
+    "sha256": "4c5178388d1dd71f8f775c8bb315d47c64f075045535c52915e71004d6593a14"
+  },
+  {
+    "path": "packages/core/repl/native-functions/resolve-repl-fn.ts",
+    "sha256": "3bd664e3ddaaa5a3d54c31ec8e6c2fec84c9531cf46ccd1d645bed4f4ee0a968"
+  },
+  {
+    "path": "packages/core/repl/native-functions/select-relp-fn.ts",
+    "sha256": "8a8e0ca86e8b142a086eb745d20b617c76544b0e39ec06039af393364b0ec0af"
+  },
+  {
+    "path": "packages/core/repl/repl-context.ts",
+    "sha256": "27442c3bf4c6589019db36b905ae25454d8223f71c2f0ef75590863ff450410a"
+  },
+  {
+    "path": "packages/core/repl/repl-function.ts",
+    "sha256": "1e04ec2de2c4072e7183ac7e269d169e390c96464bbc84c83e427deddbe765a8"
+  },
+  {
+    "path": "packages/core/repl/repl-logger.ts",
+    "sha256": "e2f9ebe71209dad58a8f5fbfb5b25371c98a7bf0c86f6adba5898cfcb7ab8414"
+  },
+  {
+    "path": "packages/core/repl/repl-native-commands.ts",
+    "sha256": "e7b5f11598afd65ab67340d5b8ca35b45107dff309b8571b4eb089c6d4223eaf"
+  },
+  {
+    "path": "packages/core/repl/repl.interfaces.ts",
+    "sha256": "c46666fadc7b0ce7170f940655184e2ac5c9ed7e7a064770f142bbe6ee8e3c4d"
+  },
+  {
+    "path": "packages/core/repl/repl.ts",
+    "sha256": "a1fd65490ed34a81ac271924f275f7277da380cc6f26fda73ab4ad9cc3fddce7"
+  },
+  {
+    "path": "packages/core/router/index.ts",
+    "sha256": "5e9f1e05724d816a2be5ce3739c75e955b4c6b13e18fd1db12f91f1aa68f2f82"
+  },
+  {
+    "path": "packages/core/router/interfaces/exceptions-filter.interface.ts",
+    "sha256": "37e112a01d2e5126f0cfccd8700081013f8117bec4edda3959a84c9ff7267f41"
+  },
+  {
+    "path": "packages/core/router/interfaces/exclude-route-metadata.interface.ts",
+    "sha256": "6840f4b9f238ae7b471681cbe0c7faa2505de58c729b75abf7db928cd927b457"
+  },
+  {
+    "path": "packages/core/router/interfaces/index.ts",
+    "sha256": "e41bd509bbf42189f5f3fef0e092380f0d5202b38b800e5b32e73f64f478bc66"
+  },
+  {
+    "path": "packages/core/router/interfaces/resolved-route.interface.ts",
+    "sha256": "210d4f48668578d7ef88b8f68d5eee8cb8b7637c48b6bd2ee56d89d30e79bd6c"
+  },
+  {
+    "path": "packages/core/router/interfaces/resolver.interface.ts",
+    "sha256": "560e2761c043f87720a46aa6b747cb6022f5f18523a07e417953f2cf473cc57a"
+  },
+  {
+    "path": "packages/core/router/interfaces/route-conflict.interface.ts",
+    "sha256": "a538e26e9f4a1383a780a61e6082267b50caa6eaae9d6432608dff04bd7bb801"
+  },
+  {
+    "path": "packages/core/router/interfaces/route-params-factory.interface.ts",
+    "sha256": "af8af34dd0fdc8c132910d90b643056a570cc8de3ac05f6b8bf4c4f26a8a0964"
+  },
+  {
+    "path": "packages/core/router/interfaces/route-path-metadata.interface.ts",
+    "sha256": "51cbd36b5533f23cf17d8e07715c0dfa6949488fb48a5031fe711aa035f7819c"
+  },
+  {
+    "path": "packages/core/router/interfaces/route-resolution-options.interface.ts",
+    "sha256": "060ffaa92f0ff4a079af83646480de0e941e2b9e2e7cc27272cd82f438f32868"
+  },
+  {
+    "path": "packages/core/router/interfaces/routes.interface.ts",
+    "sha256": "8a8dc6c1c1f92fe48b5e9d64705382504db99f39a0027e5785617b7ff05db229"
+  },
+  {
+    "path": "packages/core/router/legacy-route-converter.ts",
+    "sha256": "c97cc897877ce203c11829f2fbfe215499c7896c07a8f0908f597c711cee6092"
+  },
+  {
+    "path": "packages/core/router/paths-explorer.ts",
+    "sha256": "217982be0296be37f9c007f142baf4ac138e7ce27d7631e4caf95cf2654b9e60"
+  },
+  {
+    "path": "packages/core/router/rejected-by-pipes.ts",
+    "sha256": "ef5fb3cf8655e91eebc2e8ceb8e0b24362f760504385d8a9f6029537be83854e"
+  },
+  {
+    "path": "packages/core/router/request/index.ts",
+    "sha256": "ce53e32e2079d5ab66e231f56807f47a3f19fcb01cbafc0195f0632e9d3b20fa"
+  },
+  {
+    "path": "packages/core/router/request/request-constants.ts",
+    "sha256": "e4301accfdafe41eade3b5ddc9896864cc4414fbfd09243e2918f69b6b9e40e2"
+  },
+  {
+    "path": "packages/core/router/request/request-providers.ts",
+    "sha256": "57b68c00d33149cb25be32b983a5c4e73b836a20ff70a7eca0c6f3645358cd33"
+  },
+  {
+    "path": "packages/core/router/route-conflict-detector.ts",
+    "sha256": "e7cc7402697bfd89574897e1e60080d859aa671c72618906b0bd04fb3bc2cd4f"
+  },
+  {
+    "path": "packages/core/router/route-params-factory.ts",
+    "sha256": "36d8caab251f6915435f693fa997a71bbbc97b5de034d742ec6c926934251370"
+  },
+  {
+    "path": "packages/core/router/route-path-factory.ts",
+    "sha256": "b060d0f517351dc4631f652cfe8243bcbfaf468c92c57676ecb744e03120eed6"
+  },
+  {
+    "path": "packages/core/router/route-specificity-sorter.ts",
+    "sha256": "b15b46062d92ee87dd46c842c9ea5123c4637f2eb1e09bfa8c91465fc6564e66"
+  },
+  {
+    "path": "packages/core/router/router-exception-filters.ts",
+    "sha256": "870d3b108b94547a6cba885744613855b982a23bb0aa22410e3e81b42256d562"
+  },
+  {
+    "path": "packages/core/router/router-execution-context.ts",
+    "sha256": "92e1656e0e46e557d738886e2b64328cfa8799c66d7d512b05c2f5ea0b8c9c24"
+  },
+  {
+    "path": "packages/core/router/router-explorer.ts",
+    "sha256": "58b947543a88c40250bb01e24b24f5e0174882688bcc2f8d3927684732d324c2"
+  },
+  {
+    "path": "packages/core/router/router-module.ts",
+    "sha256": "f8ad9e0deda644040497ab12f3f6bd7b9c074da8f88f910cd36751a154491997"
+  },
+  {
+    "path": "packages/core/router/router-proxy.ts",
+    "sha256": "b5acf292631620dcbb5ac88c91d435fb96eda7bc047177b33c369f435f8460ea"
+  },
+  {
+    "path": "packages/core/router/router-response-controller.ts",
+    "sha256": "3e6beb7bd42d8d2bd54e502382757d59a56938de8208c57944ce2ab74a45f98a"
+  },
+  {
+    "path": "packages/core/router/routes-resolver.ts",
+    "sha256": "1607c85486f6fe186062666ed450737663eb64e17beb025416eb51aa322452ce"
+  },
+  {
+    "path": "packages/core/router/sse-stream.ts",
+    "sha256": "0dd0167518a1001aa7c957a6b2afa828091264c2426b895e4fed1d4436a07948"
+  },
+  {
+    "path": "packages/core/router/streaming-body.ts",
+    "sha256": "8218dd2125c8fd8ccf07abd99730c75072df568f9577c891b9d3219a79fc33d2"
+  },
+  {
+    "path": "packages/core/router/utils/exclude-route.util.ts",
+    "sha256": "2925c720ed2572b897d23b8b1eb3029dab029b1395785be90b202dcba3241356"
+  },
+  {
+    "path": "packages/core/router/utils/flatten-route-paths.util.ts",
+    "sha256": "0a42d5dc8bddf36ea67ca712332ec056a73dfea335f85ac669d18e56c4cde9ea"
+  },
+  {
+    "path": "packages/core/router/utils/index.ts",
+    "sha256": "266ba7cd4cf37c89ba425fa076efd71763c8cc32e407a07477217ccc2b975df5"
+  },
+  {
+    "path": "packages/core/scanner.ts",
+    "sha256": "477a2b1396cd312f853d4f1e21262529ac3c919936caf3e27f49fbe113b450a3"
+  },
+  {
+    "path": "packages/core/security/cross-origin-protection.ts",
+    "sha256": "252b793146e23edf494aaa49e0277184a400727938f08d6d0430ad53b382b40d"
+  },
+  {
+    "path": "packages/core/security/http-security-hook.ts",
+    "sha256": "cf23a2412bd3ad82cc568930aab147cfb4677bb272ecb2976a6a69aaa8b633a1"
+  },
+  {
+    "path": "packages/core/security/security-headers.ts",
+    "sha256": "ee0757d65952c1023b4056c872ac9545b48c503bba09445a203912aee5ec7458"
+  },
+  {
+    "path": "packages/core/services/index.ts",
+    "sha256": "daf532b8d104bff5cd6c90c8411b4acd9d1ab3bd5abc2b3a6f7d01a0eabbcb17"
+  },
+  {
+    "path": "packages/core/services/reflector.service.ts",
+    "sha256": "afaf03f7214cb7f734ec8c0c8cf0bb26a7d5910aff7a4d0e7d3cfd8c552c949f"
+  },
+  {
+    "path": "packages/core/test/adapters/http-adapter-cookies.spec.ts",
+    "sha256": "18c0c1239d864ce00d92d759b123b4e76ba1305d732fededd8cb3a307dddea81"
+  },
+  {
+    "path": "packages/core/test/application-config.spec.ts",
+    "sha256": "c81ac99e65cab29f9bd1a40cca5e25894d75783153488341b6c1da2ea155707b"
+  },
+  {
+    "path": "packages/core/test/discovery/discoverable-meta-host-collection.spec.ts",
+    "sha256": "6eb41ea82665b5829f7a69ad187ec5d9d4d40adb8ff338d2c12f60d8e7c9c634"
+  },
+  {
+    "path": "packages/core/test/discovery/discovery-service.spec.ts",
+    "sha256": "7f611bff9f19709a62657c0bffea5f4184f1380bcb5f11a3c5da1884d1323cd4"
+  },
+  {
+    "path": "packages/core/test/errors/test/exception-handler.spec.ts",
+    "sha256": "0733bae19eb85be38e8deacce546a03f0ecee9c3b9dcfa8c828cfc413b30e44c"
+  },
+  {
+    "path": "packages/core/test/errors/test/exceptions-zone.spec.ts",
+    "sha256": "1dd37842c8a83add265b37e0bac79c84d211f8f47546523e9c2be9c739a7f1b0"
+  },
+  {
+    "path": "packages/core/test/errors/test/messages.spec.ts",
+    "sha256": "a5ab15655f9f2659714565ff9976901063bdd9464d38fd56f52432939069cb35"
+  },
+  {
+    "path": "packages/core/test/exceptions/base-exception-filter.spec.ts",
+    "sha256": "ab535f71e69235290f5933a2f5d1bcd481d7afd686a8e112663ab442d2cac996"
+  },
+  {
+    "path": "packages/core/test/exceptions/exceptions-handler.spec.ts",
+    "sha256": "63b71346374f4012f638eee3fd47549c8c86d4e19fe823c1a438ba7cb691f687"
+  },
+  {
+    "path": "packages/core/test/exceptions/external-exception-filter-context.spec.ts",
+    "sha256": "631771ef6c2d0e7cf757cebeeaf905e5ea7e8721f03a18d09767f45ae832e6f1"
+  },
+  {
+    "path": "packages/core/test/exceptions/external-exceptions-handler.spec.ts",
+    "sha256": "de95a3d22fae3214d252f49352711e12920023cc0751aa7c9f231571636de1a9"
+  },
+  {
+    "path": "packages/core/test/guards/guards-consumer.spec.ts",
+    "sha256": "4fce759ebfbf78857c8af4d24fe43b64a07f3e1875390e331ce4dd9611b01b19"
+  },
+  {
+    "path": "packages/core/test/guards/guards-context-creator.spec.ts",
+    "sha256": "92cb73c945a8fcf5d60ba40092acb06b0f3954e4d8dfffdf1f74ccdc5d1784e0"
+  },
+  {
+    "path": "packages/core/test/helpers/application-ref-host.spec.ts",
+    "sha256": "050250b20cb39962485128adccceb737fdbee4eb67e048326f61b2f6ce4aac76"
+  },
+  {
+    "path": "packages/core/test/helpers/assert-enhancer.spec.ts",
+    "sha256": "b370139d2b0aa2f6f429140cbe0051a894f2573281896b7a25d3e5e78f084aa6"
+  },
+  {
+    "path": "packages/core/test/helpers/barrier.spec.ts",
+    "sha256": "2f79e926b69c3634cc71ec6e9594c45d1c3ad2dcac10da69d4ec46dd982046f1"
+  },
+  {
+    "path": "packages/core/test/helpers/class-ref-registry.spec.ts",
+    "sha256": "87cb5936e5739ab5d7136146bd17aa73f13cff94fb00fa9d3f05decc1ced57fb"
+  },
+  {
+    "path": "packages/core/test/helpers/context-id-factory.spec.ts",
+    "sha256": "115ca5d24dbf2e2ef43406b144d3a3cfd8cde622442850e9802f8f7b6dd65c90"
+  },
+  {
+    "path": "packages/core/test/helpers/context-utils.spec.ts",
+    "sha256": "dcc8e00bffe5b33b90667a1d23061274718f4232629af56e85b8486163a4b667"
+  },
+  {
+    "path": "packages/core/test/helpers/cookies/cookie-signer.spec.ts",
+    "sha256": "214ee5774ec13a12464ed094e5aeb8a8574e74c853209f69d04a80ececfb5d26"
+  },
+  {
+    "path": "packages/core/test/helpers/cookies/parse-cookie-header.spec.ts",
+    "sha256": "dd5459fd2d459289382e3c59099c64909b180ec50dab113c2efb8a7106e7d962"
+  },
+  {
+    "path": "packages/core/test/helpers/cookies/request-cookies.spec.ts",
+    "sha256": "128b2d68625a5f479e018f297e8e5d0fd5351c14722a52da2052e06ae10dd3f7"
+  },
+  {
+    "path": "packages/core/test/helpers/cookies/serialize-cookie.spec.ts",
+    "sha256": "13a8aeb259f07232ccc4bbacd1349d79d94b3db0a877d590bb4a1d7d04637488"
+  },
+  {
+    "path": "packages/core/test/helpers/execution-context-host.spec.ts",
+    "sha256": "ad60f093a1f88456229807b983b24a851ef6a313ac3e5f4085e61ddf5a492ed2"
+  },
+  {
+    "path": "packages/core/test/helpers/external-context-creator.spec.ts",
+    "sha256": "29b10fa980f846bac128531ff772c2009e6748689080a3f0d8b7539e94ef76d9"
+  },
+  {
+    "path": "packages/core/test/helpers/external-proxy.spec.ts",
+    "sha256": "83210b871a5fab65a34e4ddfd8b709d7a6b0a97c0760f3710f5961ca60d7b026"
+  },
+  {
+    "path": "packages/core/test/helpers/handler-metadata-storage.spec.ts",
+    "sha256": "93c169f6368df6434bd55ea86dd22923f26f567e16577af0c6ed9f89efd06f92"
+  },
+  {
+    "path": "packages/core/test/helpers/http-adapter-host.spec.ts",
+    "sha256": "e6ee8b426f6dd0b716e4c1c566e898862aa869d3d5f24e7b28372a794ccbaeeb"
+  },
+  {
+    "path": "packages/core/test/helpers/load-adapter.spec.ts",
+    "sha256": "1b7b0464536a888fed5ad8f4c80238428fcefdd00392d6d5de8da06a48e296b0"
+  },
+  {
+    "path": "packages/core/test/helpers/optional-require.spec.ts",
+    "sha256": "d10599012a143efb330364845fbc6569b9f628396d6da1b34232bd27b5e6f43c"
+  },
+  {
+    "path": "packages/core/test/helpers/rethrow.spec.ts",
+    "sha256": "7a24d0b90c13b975808ff967662584b1a7a2e940de7eef340ac9f6117cf05593"
+  },
+  {
+    "path": "packages/core/test/helpers/router-method-factory.spec.ts",
+    "sha256": "19c23203781e4e61584a73595420f64e4273cd0ca8bf6c9578e4f1bea6ea68d7"
+  },
+  {
+    "path": "packages/core/test/helpers/safe-instance-decorator.spec.ts",
+    "sha256": "622ee9c0f6c91a823493ae259e82c6aa043fd0007761087a568198bc8c01aa04"
+  },
+  {
+    "path": "packages/core/test/helpers/without-stack-trace.spec.ts",
+    "sha256": "7f90b04692ee3e7232e8c0002bb6bd1ad17e0bdc4b5cbc7533ab360e0401a11e"
+  },
+  {
+    "path": "packages/core/test/hooks/before-app-shutdown.hook.spec.ts",
+    "sha256": "6fb75ed2d1bc6bcfe71052132cd57c6a2d8e09bbc12bbe8ed5ed642bd5469545"
+  },
+  {
+    "path": "packages/core/test/hooks/on-app-bootstrap.hook.spec.ts",
+    "sha256": "61aabbaf769fa3e8ec3c5f547fe4a729241542d33083fa890b1ecb5965cef514"
+  },
+  {
+    "path": "packages/core/test/hooks/on-app-shutdown.hook.spec.ts",
+    "sha256": "d6a4a2a51b11a223d660a45d855ba1aef81f3967c6aa4005bff66474ba7d4df2"
+  },
+  {
+    "path": "packages/core/test/hooks/on-module-destroy.hook.spec.ts",
+    "sha256": "c8fcffd373c005250fecb93b2ecf4300a94061261f5359da0585dad04d8bfd0d"
+  },
+  {
+    "path": "packages/core/test/hooks/on-module-init.hook.spec.ts",
+    "sha256": "c1d159b659ac7c3a5d93a3846b3d43377a8481a347386c257bf2b42e538d8daf"
+  },
+  {
+    "path": "packages/core/test/injector/compiler.spec.ts",
+    "sha256": "86546f7218bb18b6e68d1075850ebfecb426317bb1931993d7a412264d086264"
+  },
+  {
+    "path": "packages/core/test/injector/container.spec.ts",
+    "sha256": "b9585cbe5a40eef46413696b63b04dd3f6cfeb8f022b16c7144306f40c24fc00"
+  },
+  {
+    "path": "packages/core/test/injector/helpers/provider-classifier.spec.ts",
+    "sha256": "d1b441a9f86f93820e6731cf4ddaad603c5c7ead58fbb1135e6547697f7016ab"
+  },
+  {
+    "path": "packages/core/test/injector/helpers/silent-logger.spec.ts",
+    "sha256": "8e5cb29768755f255b89f98334368cbb5cb3fad291574175016c38b498af7b94"
+  },
+  {
+    "path": "packages/core/test/injector/injector.spec.ts",
+    "sha256": "bc23c8a4fb1d874dccc76fc6c030826e0191ca2deca78d032cdb7783c5c7214b"
+  },
+  {
+    "path": "packages/core/test/injector/instance-loader.spec.ts",
+    "sha256": "d01116eafcd11ed5f4d9c713127c6fe2cd147a97fdd65f281bd00870b96fd70f"
+  },
+  {
+    "path": "packages/core/test/injector/instance-wrapper.spec.ts",
+    "sha256": "e38ed6d0d0aca39d91dc923597ad8eae682c4ad16b01dd8495229d87506a7041"
+  },
+  {
+    "path": "packages/core/test/injector/internal-core-module/internal-core-module-factory.spec.ts",
+    "sha256": "5968060a7778fadaf09962e8a1dac6a03ac5669d5cffb2409093a498fe043a80"
+  },
+  {
+    "path": "packages/core/test/injector/lazy-module-loader/lazy-module-loader.spec.ts",
+    "sha256": "579c7866a5941b9625381dff0444b821bbcc5fb7c01e79d9ebd8ba1b6f2b759b"
+  },
+  {
+    "path": "packages/core/test/injector/module-ref.spec.ts",
+    "sha256": "5f9a1215996427aab51258b1ff4d5266fd698f7009c18385e87b3d7269b7f3d3"
+  },
+  {
+    "path": "packages/core/test/injector/module.spec.ts",
+    "sha256": "69cbca06e9b5f76696cb68a5f99333715ce43cbc90ed44ade63bf92a43a0b315"
+  },
+  {
+    "path": "packages/core/test/injector/modules-container.spec.ts",
+    "sha256": "c1d2e33ff4a94da40a286f68a6f29e820a88d68fe6cc4083385f89fc898f3a39"
+  },
+  {
+    "path": "packages/core/test/injector/nested-transient-isolation.spec.ts",
+    "sha256": "2edaabdc4a1cd142439234595b299584b54bc6fe18f7510d06a88a65e79fcf19"
+  },
+  {
+    "path": "packages/core/test/injector/opaque-key-factory/by-reference-module-opaque-key-factory.spec.ts",
+    "sha256": "db6d7c2eb6abe803fad2ece1d6a1ff0fdade96537957e8609341b90a2774b222"
+  },
+  {
+    "path": "packages/core/test/injector/opaque-key-factory/deep-hashed-module-opaque-key-factory.spec.ts",
+    "sha256": "8d3018b0a22f2751a27d161ba2de86b46998cb782422d56b8e8ebd02f1f58f35"
+  },
+  {
+    "path": "packages/core/test/injector/settlement-signal.spec.ts",
+    "sha256": "683ee50e2815a92b65c15122a080c5789ffdbe4d90bdb3879779ad262b710b09"
+  },
+  {
+    "path": "packages/core/test/injector/topology-tree/topology-tree.spec.ts",
+    "sha256": "1d91dfa41ce13c7841e4b3a3fb81b9f0fd4d0b9073af88b9a1ade62c316327dd"
+  },
+  {
+    "path": "packages/core/test/inspector/deterministic-uuid-registry.spec.ts",
+    "sha256": "5bf1d3dc3273e2e38d4a57f0be03338787a434bb7f26a0916029928d4711159a"
+  },
+  {
+    "path": "packages/core/test/inspector/graph-inspector.spec.ts",
+    "sha256": "441b909648c3db5639cba2559cb7fce1c345966fe0fb85b34daf7d137804f551"
+  },
+  {
+    "path": "packages/core/test/inspector/noop-graph-inspector.spec.ts",
+    "sha256": "35d7d8ac1b90696b2e97ad814a17d9977b81bffcba4b55db991f777b8de17b24"
+  },
+  {
+    "path": "packages/core/test/inspector/partial-graph.host.spec.ts",
+    "sha256": "f582acc83793f45920e4849c373a99a53bdb6cb7a93703627f1d54251582fdab"
+  },
+  {
+    "path": "packages/core/test/inspector/serialized-graph.spec.ts",
+    "sha256": "01b933ab42be6d033d516473c37e202b07aaa397768dc990c17872ccff40ae5d"
+  },
+  {
+    "path": "packages/core/test/inspector/uuid-factory.spec.ts",
+    "sha256": "bcaec4e28ec9ef2ef789edb484f2f0e32db73fa7a2ba95fb3074c0d6b38e2fd4"
+  },
+  {
+    "path": "packages/core/test/interceptors/interceptors-consumer.spec.ts",
+    "sha256": "2dcbc8e169323430fdaeb6c643097e6f5cdde8829718981aeef56f40e0a22bd9"
+  },
+  {
+    "path": "packages/core/test/interceptors/interceptors-context-creator.spec.ts",
+    "sha256": "34426f61e5624477883163d0174b658758e0eaeaa875a8d9b171d5dfe40bab0c"
+  },
+  {
+    "path": "packages/core/test/metadata-scanner.spec.ts",
+    "sha256": "2c95c7ef109655b98e1be0112aa30305c4615f3266e3ca179b2cfcc9140e20e4"
+  },
+  {
+    "path": "packages/core/test/middleware/builder.spec.ts",
+    "sha256": "8dbb0c8a75c7be5f1ebec43d579a7900193682c28f4ce3b01fdd8301aea6905b"
+  },
+  {
+    "path": "packages/core/test/middleware/container.spec.ts",
+    "sha256": "0305d0f8c74bec421ea0da6e05340a9c2ae62668923ff6b3d94c83e53a085fb3"
+  },
+  {
+    "path": "packages/core/test/middleware/middleware-module.spec.ts",
+    "sha256": "65c4e5a429521d128dfaf4df1b71396b3c5ea5738848231e44925e08ac3bad5f"
+  },
+  {
+    "path": "packages/core/test/middleware/resolver.spec.ts",
+    "sha256": "2333e629eca8cd8d5745e5a0c593aba756551df145184e256ab53427550dbb15"
+  },
+  {
+    "path": "packages/core/test/middleware/route-info-path-extractor.spec.ts",
+    "sha256": "b851dfaea789597a78da279241bddf01d3517dc5bc69fb109a5593bd5893d49c"
+  },
+  {
+    "path": "packages/core/test/middleware/routes-mapper.spec.ts",
+    "sha256": "455a83ec920849d8691c300c252bd3619257384da9680cd581578f2c6f4d17ed"
+  },
+  {
+    "path": "packages/core/test/middleware/utils.spec.ts",
+    "sha256": "b9ba53c48c4b2eb68a1e3720c7cd15b191e21e30dcceb1bf61a1353dfd5d1923"
+  },
+  {
+    "path": "packages/core/test/nest-application-context.spec.ts",
+    "sha256": "882df2d500a83a4985260e5cb784acab956c82ac23f81ca0a0e657892ad95643"
+  },
+  {
+    "path": "packages/core/test/nest-application.spec.ts",
+    "sha256": "afde1099aa41dba6ea9992c5de766e37a7176d3bed9ba552532a2c3ea8cc834f"
+  },
+  {
+    "path": "packages/core/test/nest-factory.spec.ts",
+    "sha256": "d28c77c62395c7a850093dcb5ce54d58c05cdb7b8422f7ebf43c7cbc373de5cd"
+  },
+  {
+    "path": "packages/core/test/pipes/params-token-factory.spec.ts",
+    "sha256": "73bbcf0f67fe0192cb6fb0857b6ebe5696cdb4fd6343800ac5405192358ed6b4"
+  },
+  {
+    "path": "packages/core/test/pipes/pipes-consumer.spec.ts",
+    "sha256": "9ad4a54d9e01eff04e2f3ee301fca811d26e8598a636c978e5948de1c1fbc0d0"
+  },
+  {
+    "path": "packages/core/test/pipes/pipes-context-creator.spec.ts",
+    "sha256": "ee6919ca35012bd1a9f8d5acebe0a29758fd4156740d5bd3b53105b32f8f42fa"
+  },
+  {
+    "path": "packages/core/test/repl/assign-to-object.util.spec.ts",
+    "sha256": "ee422924cd38f4296b0c6f3af277c0bb1a317aef5aac6406de7cfb9f1d9ddcd5"
+  },
+  {
+    "path": "packages/core/test/repl/native-functions/debug-repl-fn.spec.ts",
+    "sha256": "dd2cd571ecf3115d1364253b9e598d99cff7e7df9dd24126c64317798f9d2e25"
+  },
+  {
+    "path": "packages/core/test/repl/native-functions/get-repl-fn.spec.ts",
+    "sha256": "71d819508983233c71bae6cc35388ff835fa65aa2e97c0337cbe83c99e8480b9"
+  },
+  {
+    "path": "packages/core/test/repl/native-functions/help-repl-fn.spec.ts",
+    "sha256": "8d71c6ef40c7ad8aea310daffd2ae246b1edd11eed57ded66c6ff602f02d6398"
+  },
+  {
+    "path": "packages/core/test/repl/native-functions/methods-repl-fn.spec.ts",
+    "sha256": "237eb13dc7daa474eb61cee463cad5861a1bc9817b7aa8fadf3cea06d0013146"
+  },
+  {
+    "path": "packages/core/test/repl/native-functions/resolve-repl-fn.spec.ts",
+    "sha256": "d3cad66471e5508a63d1449de2efbecdeba5072443670fe45a8cf9cb7fd224b9"
+  },
+  {
+    "path": "packages/core/test/repl/native-functions/select-repl-fn.spec.ts",
+    "sha256": "292aa28f14dd31ffe328494c9c12f7c0fb157abbc2cb6c8e5037e12d1168cb92"
+  },
+  {
+    "path": "packages/core/test/repl/repl-context.spec.ts",
+    "sha256": "b8a15f76f19ffb80dec14a39a76c0677348db1dfad13cd40238675d34e57f126"
+  },
+  {
+    "path": "packages/core/test/repl/repl-logger.spec.ts",
+    "sha256": "2061fe867c567dd8a6e0cc4f87c0591f736b8c1021818e296a67d4b2d2f0e747"
+  },
+  {
+    "path": "packages/core/test/repl/repl.spec.ts",
+    "sha256": "20e45bd8d7d2f0fa063747735f40bf228ec073112712fd5bd1c9634bc9f73b6f"
+  },
+  {
+    "path": "packages/core/test/router/legacy-route-converter.spec.ts",
+    "sha256": "f9302ef093657855b454a5afdb2bcf1bb230fef7f5aa57a45004656ebee12885"
+  },
+  {
+    "path": "packages/core/test/router/paths-explorer.spec.ts",
+    "sha256": "fa2d12ba0041ceac47738bc59e98e9b3649042e4db6c74e3007075d3cdaa6836"
+  },
+  {
+    "path": "packages/core/test/router/rejected-by-pipes-copies.spec.ts",
+    "sha256": "14bb35d41eec86d5f13fe2a4da0bb78088257493d91da113f172177c113335f6"
+  },
+  {
+    "path": "packages/core/test/router/route-conflict-detector.spec.ts",
+    "sha256": "97732a2464993461c52fcbb0fd7c948fb85e62acf1ec47193f9bec0ef72e93ba"
+  },
+  {
+    "path": "packages/core/test/router/route-params-factory.spec.ts",
+    "sha256": "72c1c606b0b6e8ac36c341fd8b2a85128e34f6c539d3815a68103aeedc4dce95"
+  },
+  {
+    "path": "packages/core/test/router/route-path-factory.spec.ts",
+    "sha256": "ce88da510569cce726daf13c1725fc30a76045029f56cfb100e8ab7c5980aa54"
+  },
+  {
+    "path": "packages/core/test/router/route-specificity-sorter.spec.ts",
+    "sha256": "5f4c8805736277f4f7550cd0ce3f00963fce0c6858d51b8edb36a1741cd1997b"
+  },
+  {
+    "path": "packages/core/test/router/router-exception-filters.spec.ts",
+    "sha256": "bbeab8eeedd634f6edd78b2e7a820fc0c1cde169db5f964668dd99c7b47dc511"
+  },
+  {
+    "path": "packages/core/test/router/router-execution-context.spec.ts",
+    "sha256": "ca62bd8911e840ebba7a8b03427bc4da854ec2fcc9d9dc82cc2efa31ea2199c8"
+  },
+  {
+    "path": "packages/core/test/router/router-explorer.spec.ts",
+    "sha256": "9aa8612fc08ba702dbae4e06996913be26b4163a022c5bf79a583ab854962cc2"
+  },
+  {
+    "path": "packages/core/test/router/router-module.spec.ts",
+    "sha256": "c9c4c9bebeb13cdab5f1be5c7f9f4c23815b1505657814b90109d2080a328dc6"
+  },
+  {
+    "path": "packages/core/test/router/router-proxy.spec.ts",
+    "sha256": "f571b0478ae2641b0779f50383826da0a2ebc8bb330bf043e0fea1836b40b024"
+  },
+  {
+    "path": "packages/core/test/router/router-response-controller.spec.ts",
+    "sha256": "9048199d0fa91c76c5d7217a4970fb6dd9b89c84ad94b63c33abd29489c91030"
+  },
+  {
+    "path": "packages/core/test/router/routes-resolver.spec.ts",
+    "sha256": "a0c264d5cc805a3392acba052ff129c333b56390837d769cf5f8f8a54c876c36"
+  },
+  {
+    "path": "packages/core/test/router/sse-options-older-common.spec.ts",
+    "sha256": "d2ce69cf4a922f759f53cff3dab4581751c3ef4b6a8ebe0bd00c0f66dea3f99d"
+  },
+  {
+    "path": "packages/core/test/router/sse-stream.spec.ts",
+    "sha256": "4cd9c54905a042cff45a8bdc7f91858247afb77e8acbe415f2199dd44ab847fc"
+  },
+  {
+    "path": "packages/core/test/router/streaming-body.spec.ts",
+    "sha256": "ccd1a819500609e794b4205df5de6aa9aa0beb6b5ea2646f5f1c47eaedff8568"
+  },
+  {
+    "path": "packages/core/test/router/utils/flat-routes.spec.ts",
+    "sha256": "f89fc742a15737c653ed9cba7ebd0bf288bd1f61dee4bccc286641417eeae91b"
+  },
+  {
+    "path": "packages/core/test/scanner.spec.ts",
+    "sha256": "78843778091560c432dafe17dc914c13233860bf0b50eb266dcbe53dcdd24da7"
+  },
+  {
+    "path": "packages/core/test/scope/transient-scope.spec.ts",
+    "sha256": "a48b8a5b8e043e38bd6c631bdbe4b7a4b837f33d375d79085c69a99ddd5928a5"
+  },
+  {
+    "path": "packages/core/test/security/cross-origin-protection.spec.ts",
+    "sha256": "6889f1a9f300022b6af2ae285f585138c6980c4b5917d0480783a71a1378da9f"
+  },
+  {
+    "path": "packages/core/test/security/security-headers.spec.ts",
+    "sha256": "04466af334b3b0798c58ad7a75e17973da20e16fed9d8b8518ae62de72f71bc1"
+  },
+  {
+    "path": "packages/core/test/services/reflector.service.spec.ts",
+    "sha256": "0aa94332235e054d55aa773f07d0bf0f5f2b4b4fb0a597225faf85df4f7bf370"
+  },
+  {
+    "path": "packages/core/test/utils/noop-adapter.ts",
+    "sha256": "bcd8794ed26d56aaba480c7930f3255dbf94330a56adefa3bce439d49af31ebe"
+  },
+  {
+    "path": "packages/core/test/utils/string.cleaner.ts",
+    "sha256": "fc55ae1e413095366b3c8120e40fc510f1e802a8371f3df44fe441dfb52a5122"
+  }
+]

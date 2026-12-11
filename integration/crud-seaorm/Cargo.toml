@@ -1,0 +1,29 @@
+[package]
+name = "nestrs-crud-seaorm"
+version = "0.2.0"
+edition = "2024"
+description = "Rust port of the NestJS CRUD service backed by SeaORM."
+license = "MIT"
+exclude = ["target/", "target-*/", "*-upstream/", "**/target/", "**/target-*/"]
+readme = "README.md"
+repository = "https://github.com/nestrust/nestrs-nest"
+homepage = "https://github.com/nestrust/nestrs-nest"
+documentation = "https://docs.rs/nestrs-crud-seaorm"
+
+[lib]
+name = "crud_seaorm"
+
+[dependencies]
+chrono = { version = "0.4", default-features = false }
+crud = { path = "../crud", package = "nestrs-crud", version = "0.2.0" }
+crud-request = { path = "../crud-request", package = "nestrs-crud-request", version = "0.2.0" }
+indexmap = { version = "2", features = ["serde"] }
+regex = "1"
+sea-orm = { version = "1.1", default-features = false, features = ["macros", "runtime-tokio-rustls", "sqlx-mysql", "sqlx-postgres", "sqlx-sqlite", "with-chrono", "with-json", "with-rust_decimal", "with-uuid"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+thiserror = "2"
+uuid = "1"
+
+[dev-dependencies]
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }

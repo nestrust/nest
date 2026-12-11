@@ -1,7 +1,0 @@
-﻿type <%= singular(classify(name)) %> {
-  id: Int!
-}
-
-type Query {
-  <%= lowercased(classify(name)) %>: [<%= singular(classify(name)) %>!]!
-}

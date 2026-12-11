@@ -1,0 +1,15 @@
+#[path = "before-application-shutdown.interface.rs"]
+pub mod before_application_shutdown;
+pub use before_application_shutdown::*;
+#[path = "on-application-bootstrap.interface.rs"]
+pub mod on_application_bootstrap;
+pub use on_application_bootstrap::*;
+#[path = "on-application-shutdown.interface.rs"]
+pub mod on_application_shutdown;
+pub use on_application_shutdown::*;
+#[path = "on-destroy.interface.rs"]
+pub mod on_destroy;
+pub use on_destroy::*;
+#[path = "on-init.interface.rs"]
+pub mod on_init;
+pub use on_init::*;

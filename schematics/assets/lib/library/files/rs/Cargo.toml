@@ -1,7 +1,0 @@
-[package]
-name = "<%= name %>"
-version = "<%= version %>"
-edition = "2024"
-
-[lib]
-path = "src/lib.rs"

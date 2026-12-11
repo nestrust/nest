@@ -8,19 +8,13 @@ jobs:
   rust:
     name: Rust
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: nest-rust-core
 
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-        with:
-          submodules: recursive
 
       - name: Install Rust
-        working-directory: .
-        run: rustup toolchain install stable --profile minimal --component rustfmt clippy
+        run: rustup toolchain install 1.90.0 --profile minimal --component rustfmt clippy
 
       - name: Install cargo-llvm-cov
         uses: taiki-e/install-action@cargo-llvm-cov
@@ -41,4 +35,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: nest-lcov
-          path: nest-rust-core/lcov.info
+          path: lcov.info

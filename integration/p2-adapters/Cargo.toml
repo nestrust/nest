@@ -1,0 +1,23 @@
+[package]
+name = "nestrs-p2-adapters"
+version = "0.1.1"
+edition = "2024"
+rust-version = "1.90"
+license = "MIT"
+repository = "https://github.com/nestrust/nestrs-nest"
+description = "Core modules for the existing Nest Rust ORM, GraphQL and search integrations"
+
+[lib]
+name = "nest_p2_adapters"
+path = "index.rs"
+
+[dependencies]
+nest-common = { package = "nestrs-common", path = "../../packages/common", version = "0.1.0" }
+nest-core = { package = "nestrs-nest", path = "../../packages/core", version = "0.2.0" }
+nest-idempotency = { package = "nestrs-nest-idempotency", path = "../../../nestrs-idempotency", version = "0.1.0", features = ["graphql"] }
+elasticsearch_nest = { package = "nestrs-elasticsearch", path = "../../../nestrs-elasticsearch", version = "0.1.1" }
+graphql_nest = { package = "nestrs-graphql-rs", path = "../../../nestrs-graphql", version = "0.1.1" }
+mongoose_nest = { package = "nestrs-mongoose", path = "../../../nestrs-mongoose", version = "0.1.1" }
+mongodb = "3.6"
+sea-orm = { version = "1.1", default-features = false }
+sequelize = { package = "nestrs-sequelize", path = "../../../nestrs-sequelize", version = "0.1.1" }

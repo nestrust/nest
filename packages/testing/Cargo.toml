@@ -1,0 +1,19 @@
+[package]
+name = "nestrs-testing"
+version = "0.1.1"
+edition = "2024"
+rust-version = "1.90"
+license = "MIT"
+repository = "https://github.com/nestrust/nestrs-nest"
+description = "Native Rust port of NestJS testing v12.6.3"
+
+[lib]
+name = "nest_testing"
+path = "index.rs"
+
+[dependencies]
+nest-core = { package = "nestrs-nest", path = "../core", version = "0.2.0" }
+nest-platform-hyper = { package = "nestrs-platform-hyper", path = "../platform-node", version = "0.1.0" }
+
+[dev-dependencies]
+tokio = { version = "1.47.1", features = ["macros", "rt-multi-thread"] }

@@ -1,0 +1,29 @@
+[package]
+name = "nestrs-p1-adapters"
+version = "0.1.1"
+edition = "2024"
+rust-version = "1.90"
+license = "MIT"
+repository = "https://github.com/nestrust/nestrs-nest"
+description = "Nest Core registrations for existing Rust ecosystem crates"
+
+[lib]
+name = "nest_p1_adapters"
+path = "index.rs"
+
+[dependencies]
+nest-core = { package = "nestrs-nest", path = "../../packages/core", version = "0.2.0" }
+nest-common = { package = "nestrs-common", path = "../../packages/common", version = "0.1.0" }
+cache_manager = { package = "nestrs-cache-manager", path = "../../../nestrs-cache-manager", version = "0.1.1" }
+throttler = { package = "nestrs-throttler", path = "../../../nestrs-throttler", version = "0.1.1" }
+terminus = { package = "nestrs-terminus", path = "../../../nestrs-terminus", version = "0.1.1" }
+serve_static = { package = "nestrs-serve-static", path = "../../../nestrs-serve-static", version = "0.1.1" }
+schedule = { package = "nestrs-schedule", path = "../../../nestrs-schedule", version = "0.1.1" }
+event_emitter = { package = "nestrs-event-emitter", path = "../../../nestrs-event-emitter", version = "0.1.1" }
+cqrs = { package = "nestrs-cqrs-rs", path = "../../../nestrs-cqrs", version = "0.2.0" }
+bull = { package = "nestrs-bull", path = "../../../nestrs-bull", version = "0.1.1" }
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
+cron = "0.15"
+regex = "1"
+serde = "1"
+tokio = { version = "1", features = ["rt", "time"] }

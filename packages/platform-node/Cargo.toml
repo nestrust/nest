@@ -1,0 +1,23 @@
+[package]
+name = "nestrs-platform-hyper"
+version = "0.1.1"
+edition = "2024"
+rust-version = "1.90"
+license = "MIT"
+repository = "https://github.com/nestrust/nestrs-nest"
+description = "Native Hyper HTTP platform for the Rust port of NestJS v12.6.3"
+
+[lib]
+name = "nest_platform_hyper"
+path = "index.rs"
+
+[features]
+tls = ["dep:tokio-rustls"]
+
+[dependencies]
+nest-core = { package = "nestrs-nest", path = "../core", version = "0.2.0" }
+tokio-rustls = { version = "0.26", default-features = false, features = ["ring", "tls12"], optional = true }
+
+[dev-dependencies]
+rcgen = "0.14"
+tokio = { version = "1.47.1", features = ["rt-multi-thread", "io-util", "net", "macros", "time"] }

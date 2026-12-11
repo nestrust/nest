@@ -1,0 +1,222 @@
+use super::{ClientProxy, ResponseStream, client_proxy::ClientFuture};
+use crate::{
+    PacketMetadata, ReadPacket, RedisOptions, RpcException, WritePacket,
+    interfaces::redis_options::replyChannel, transformPatternToRoute,
+};
+use futures_util::{Stream, StreamExt, stream};
+use redis::{AsyncCommands, Client, Msg, aio::MultiplexedConnection};
+use serde_json::Value;
+use std::{pin::Pin, sync::Arc};
+use tokio::{
+    sync::{Mutex, OwnedSemaphorePermit, Semaphore, watch},
+    time::{Instant, timeout, timeout_at},
+};
+use uuid::Uuid;
+
+struct Connection {
+    publisher: MultiplexedConnection,
+    shutdown: watch::Sender<bool>,
+}
+struct Pending {
+    messages: Pin<Box<dyn Stream<Item = Msg> + Send>>,
+    id: String,
+    shutdown: watch::Receiver<bool>,
+    deadline: Instant,
+    limit: usize,
+    done: bool,
+    _permit: OwnedSemaphorePermit,
+}
+
+pub struct ClientRedis {
+    client: Client,
+    options: RedisOptions,
+    connection: Mutex<Option<Connection>>,
+    requests: Arc<Semaphore>,
+}
+impl ClientRedis {
+    pub fn new(options: RedisOptions) -> Result<Self, RpcException> {
+        options.validate().map_err(RpcException::new)?;
+        let client = Client::open(options.url.as_str()).map_err(redisError)?;
+        let requests = Arc::new(Semaphore::new(options.maxInFlight));
+        Ok(Self {
+            client,
+            options,
+            connection: Mutex::new(None),
+            requests,
+        })
+    }
+    async fn publisher(
+        &self,
+    ) -> Result<(MultiplexedConnection, watch::Receiver<bool>), RpcException> {
+        let mut current = self.connection.lock().await;
+        if let Some(connection) = current.as_ref() {
+            return Ok((
+                connection.publisher.clone(),
+                connection.shutdown.subscribe(),
+            ));
+        }
+        let publisher = self
+            .client
+            .get_multiplexed_async_connection()
+            .await
+            .map_err(redisError)?;
+        let (shutdown, signal) = watch::channel(false);
+        *current = Some(Connection {
+            publisher: publisher.clone(),
+            shutdown,
+        });
+        Ok((publisher, signal))
+    }
+    fn encode(&self, packet: ReadPacket) -> Result<Vec<u8>, RpcException> {
+        let body = serde_json::to_vec(&packet).map_err(|_| RpcException::internal())?;
+        if body.len() > self.options.maxPayloadBytes {
+            return Err(RpcException::new(
+                "Redis packet exceeds the configured size limit",
+            ));
+        }
+        Ok(body)
+    }
+}
+
+impl ClientProxy for ClientRedis {
+    fn connect(&self) -> ClientFuture<'_, ()> {
+        Box::pin(async move {
+            timeout(self.options.timeout, self.publisher())
+                .await
+                .map_err(|_| timeoutError())??;
+            Ok(())
+        })
+    }
+    fn close(&self) -> ClientFuture<'_, ()> {
+        Box::pin(async move {
+            if let Some(connection) = self.connection.lock().await.take() {
+                connection.shutdown.send_replace(true);
+            }
+            Ok(())
+        })
+    }
+    fn request(
+        &self,
+        pattern: Value,
+        data: Value,
+        metadata: PacketMetadata,
+    ) -> ClientFuture<'_, ResponseStream> {
+        Box::pin(async move {
+            let deadline = Instant::now() + self.options.timeout;
+            let id = Uuid::new_v4().to_string();
+            let channel = transformPatternToRoute(&pattern);
+            let payload = self.encode(ReadPacket {
+                pattern,
+                data,
+                metadata,
+                id: Some(id.clone()),
+            })?;
+            let request = async {
+                let permit = self
+                    .requests
+                    .clone()
+                    .acquire_owned()
+                    .await
+                    .map_err(|_| disconnected())?;
+                let (mut publisher, mut shutdown) = self.publisher().await?;
+                let messages = tokio::select! {
+                    biased;
+                    _ = shutdown.changed() => return Err(disconnected()),
+                    result = async {
+                        let mut subscriber = self.client.get_async_pubsub().await?;
+                        subscriber.subscribe(replyChannel(&channel)).await?;
+                        publisher.publish::<_, _, usize>(channel, payload).await?;
+                        Ok::<_, redis::RedisError>(subscriber.into_on_message())
+                    } => result.map_err(redisError)?,
+                };
+                let pending = Pending {
+                    messages: Box::pin(messages),
+                    id,
+                    shutdown,
+                    deadline,
+                    limit: self.options.maxPayloadBytes,
+                    done: false,
+                    _permit: permit,
+                };
+                Ok(Box::pin(stream::unfold(pending, nextResponse)) as ResponseStream)
+            };
+            timeout_at(deadline, request)
+                .await
+                .map_err(|_| timeoutError())?
+        })
+    }
+    fn emit(&self, pattern: Value, data: Value, metadata: PacketMetadata) -> ClientFuture<'_, ()> {
+        Box::pin(async move {
+            let channel = transformPatternToRoute(&pattern);
+            let payload = self.encode(ReadPacket {
+                pattern,
+                data,
+                metadata,
+                id: None,
+            })?;
+            timeout(self.options.timeout, async {
+                let (mut publisher, mut shutdown) = self.publisher().await?;
+                tokio::select! {
+                    biased;
+                    _ = shutdown.changed() => Err(disconnected()),
+                    result = publisher.publish::<_, _, usize>(channel, payload) => result.map(|_| ()).map_err(redisError),
+                }
+            }).await.map_err(|_| timeoutError())?
+        })
+    }
+}
+
+async fn nextResponse(mut pending: Pending) -> Option<(Result<Value, RpcException>, Pending)> {
+    if pending.done {
+        return None;
+    }
+    loop {
+        let message = tokio::select! {
+            biased;
+            _ = pending.shutdown.changed() => Err(disconnected()),
+            result = timeout_at(pending.deadline, pending.messages.next()) => match result {
+                Ok(Some(message)) => Ok(message),
+                Ok(None) => Err(disconnected()),
+                Err(_) => Err(timeoutError()),
+            },
+        };
+        let message = match message {
+            Ok(message) => message,
+            Err(error) => {
+                pending.done = true;
+                return Some((Err(error), pending));
+            }
+        };
+        let payload = message.get_payload_bytes();
+        if payload.len() > pending.limit {
+            continue;
+        }
+        let Ok(packet) = serde_json::from_slice::<WritePacket>(payload) else {
+            continue;
+        };
+        if packet.id != pending.id {
+            continue;
+        }
+        pending.done = packet.isDisposed;
+        if let Some(error) = packet.err.filter(|error| !error.is_null()) {
+            pending.done = true;
+            return Some((Err(RpcException::new(error)), pending));
+        }
+        if let Some(value) = packet.response {
+            return Some((Ok(value), pending));
+        }
+        if pending.done {
+            return None;
+        }
+    }
+}
+
+fn disconnected() -> RpcException {
+    RpcException::new("Redis connection closed")
+}
+fn timeoutError() -> RpcException {
+    RpcException::new("Redis operation timed out")
+}
+fn redisError(error: redis::RedisError) -> RpcException {
+    RpcException::new(error.to_string())
+}

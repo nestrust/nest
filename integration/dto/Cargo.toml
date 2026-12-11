@@ -1,0 +1,19 @@
+[package]
+name = "nestrs-dto"
+version = "0.1.1"
+edition = "2024"
+rust-version = "1.90"
+description = "Class transformer, validator and mapped types adapter for Nest Rust"
+license = "MIT"
+repository = "https://github.com/nestrust/nestrs-nest"
+
+[lib]
+name = "nest_dto"
+path = "index.rs"
+
+[dependencies]
+nest-common = { package = "nestrs-common", path = "../../packages/common", version = "0.1.0" }
+nestrs-class-transformer = { path = "../../../nestrs-class-transformer", version = "0.1.2", default-features = false }
+nestrs-class-validator = { path = "../../../nestrs-class-validator", version = "0.1.2", default-features = false }
+nestrs-mapped-types = { path = "../../../nestrs-mapped-types", version = "0.1.1", default-features = false }
+serde = "1"

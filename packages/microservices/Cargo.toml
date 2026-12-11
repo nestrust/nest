@@ -1,0 +1,39 @@
+[package]
+name = "nestrs-nest-microservices"
+version = "0.1.1"
+edition = "2024"
+rust-version = "1.90"
+license = "MIT"
+repository = "https://github.com/nestrust/nestrs-nest"
+description = "Native Rust microservice transports for NestJS v12.6.3"
+
+[lib]
+name = "nest_microservices"
+path = "index.rs"
+
+[features]
+kafka = ["dep:rdkafka", "dep:uuid"]
+rmq = ["dep:amqprs", "dep:uuid"]
+grpc = ["dep:tonic", "dep:tokio-stream"]
+mqtt = ["dep:rumqttc", "dep:uuid"]
+nats = ["dep:async-nats", "dep:uuid"]
+redis = ["dep:redis", "dep:uuid"]
+
+[dependencies]
+amqprs = { version = "2.1", optional = true }
+async-nats = { version = "0.44", optional = true }
+nest-core = { package = "nestrs-nest", path = "../core", version = "0.2.0" }
+nest-common = { package = "nestrs-common", path = "../common", version = "0.1.0" }
+futures-util = { version = "0.3.31", default-features = false, features = ["std"] }
+redis = { version = "0.32", default-features = false, features = ["tokio-comp"], optional = true }
+rdkafka = { version = "0.39", default-features = false, features = ["tokio", "cmake-build"], optional = true }
+rumqttc = { version = "0.25", default-features = false, optional = true }
+serde = { version = "1.0.228", features = ["derive"] }
+serde_json = "1.0.145"
+tokio = { version = "1.47.1", features = ["rt-multi-thread", "macros", "net", "sync", "time", "io-util"] }
+tokio-stream = { version = "0.1", features = ["net"], optional = true }
+tonic = { version = "0.14", default-features = false, features = ["transport", "router", "tls-ring"], optional = true }
+uuid = { version = "1", features = ["v4"], optional = true }
+
+[dev-dependencies]
+tonic-health = "0.14"

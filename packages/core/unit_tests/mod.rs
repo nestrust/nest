@@ -1,0 +1,22 @@
+//! Internal unit tests and test-only support.
+mod application_config;
+mod discovery;
+mod errors;
+mod exceptions;
+mod guards;
+mod helpers;
+mod hooks;
+mod injector;
+mod inspector;
+mod interceptors;
+mod metadata_scanner;
+mod middleware;
+mod nest_application;
+mod nest_application_context;
+mod pipes;
+mod repl;
+mod router;
+mod scanner;
+mod security;
+mod services;
+pub(crate) mod support;

@@ -1,1 +1,0 @@
-pub const CQRS_MODULE_OPTIONS: &str = "CQRS_MODULE_OPTIONS";

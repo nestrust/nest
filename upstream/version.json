@@ -1,0 +1,14 @@
+{
+  "repository": "https://github.com/nestjs/nest",
+  "release_tag": "v12.6.3",
+  "release_commit_short": "b05385b",
+  "release_commit": "b05385b100593e55a5a40c26803675eb701e0b7c",
+  "snapshot_archive": "nest-12.6.3.zip",
+  "snapshot_sha256": "36eae56fbf032b5a26813fd7eda7e97be748cb8bbd51158052c5b5ac47a90dd3",
+  "source_root": "packages/core",
+  "source_ts_files": 207,
+  "test_spec_ts_files": 111,
+  "test_utility_ts_files": 2,
+  "archive_verification": "SHA-256 recorded for the original archive from the user library.",
+  "source_verification": "The official Git tag checkout matches all 320 Core files in manifest.json after normalizing Windows line endings."
+}

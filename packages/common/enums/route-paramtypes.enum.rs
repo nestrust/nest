@@ -1,0 +1,20 @@
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+pub enum RouteParamtypes {
+    Request,
+    Response,
+    Next,
+    SseSignal,
+    Body,
+    Query,
+    Param,
+    Headers,
+    Session,
+    File,
+    Files,
+    Host,
+    Ip,
+    RawBody,
+    Cookies,
+    SignedCookies,
+    Custom,
+}

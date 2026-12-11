@@ -1,4 +1,0 @@
-[package]
-name = "<%= name %>"
-version = "<%= version %>"
-edition = "2024"
